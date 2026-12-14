@@ -2,12 +2,12 @@
   "manifestType": "fortmilo-security-observatory-public-source-release",
   "manifestVersion": 1,
   "hashBasis": "SHA-256 of staged Git blob bytes; text line endings follow .gitattributes",
-  "preparedAtUtc": "2026-12-14T17:46:38Z",
+  "preparedAtUtc": "2026-12-14T18:21:41Z",
   "source": {
     "packageVersion": "1.1.0.NEXT",
     "sourceApiVersion": "67.0"
   },
-  "includedFileCount": 871,
+  "includedFileCount": 872,
   "includedFiles": [
     {
       "path": ".editorconfig",
@@ -46,8 +46,12 @@
       "sha256": "a62c6f31c78a8affd4c49f5748618e5c098e30a8a2d9c90e7b372fd7a5793f6c"
     },
     {
+      "path": "QUICKSTART.md",
+      "sha256": "a31a1ab9ad5e02288bf37f00e912553905395b01a51fdd61bcf9b02cf04af47f"
+    },
+    {
       "path": "README.md",
-      "sha256": "a3041573801afeb914c8b2efc5d2df2055cfbd967720eff69f276487bc52e038"
+      "sha256": "e1dc6b239bd5deb72aa5c18b3931e4545138fc274ea6b4263c586d707b51d927"
     },
     {
       "path": "config/project-scratch-def.json",

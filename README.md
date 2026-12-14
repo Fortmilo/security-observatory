@@ -6,7 +6,9 @@ This is a public source snapshot, not an AppExchange listing, production certifi
 
 ## Installation
 
-Prerequisites are Salesforce CLI (`sf`), Node.js 20 or newer, npm, and a disposable Salesforce sandbox on API 67.0 or newer. The deploying user needs metadata deployment access and permission to run Apex tests. Follow the [clean-org installation guide](docs/setup/clean-org-install.md) for setup, OAuth requirements, local checks, and source deployment commands.
+**New to Salesforce administration or command-line tools? Start with the [QUICKSTART installation guide](QUICKSTART.md).** It covers downloads, PowerShell commands, Salesforce Setup, and the first scan.
+
+Source deployment requires Salesforce CLI (`sf`) and a disposable Salesforce sandbox on API 67.0 or newer. Node.js 20 or newer and npm are needed for optional local repository checks. The deploying user needs metadata deployment access and permission to run Apex tests. See the [clean-org installation guide](docs/setup/clean-org-install.md) for the supported deployment helper and release boundaries.
 
 The project retains Fortmilo namespace references required by its self-callout metadata. Follow the [clean-org installation guide](docs/setup/clean-org-install.md) to validate a disposable sandbox deployment.
 

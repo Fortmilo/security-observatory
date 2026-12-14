@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Outcome_Reason_Code__c</fullName>
+    <description>Stores a safe machine-readable reason code only.</description>
+    <label>Outcome Reason Code</label>
+    <length>80</length>
+    <required>false</required>
+    <type>Text</type>
+</CustomField>

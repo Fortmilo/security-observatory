@@ -1,0 +1,105 @@
+name: Validate Repo Safety
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  repo-safety:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Create temporary lockfile when absent
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ ! -f package-lock.json ]]; then
+            npm install --package-lock-only --ignore-scripts
+          fi
+
+      - name: Install npm dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm ci
+
+      - name: Check Prettier formatting
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm run prettier:verify
+
+      - name: Run ESLint
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm run lint
+
+      - name: Check XML files parse
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import subprocess
+          import sys
+          import xml.etree.ElementTree as ET
+
+          files = subprocess.check_output(
+              ["git", "ls-files", "*.xml"],
+              text=True,
+          ).splitlines()
+
+          failures = []
+          for file_name in files:
+              try:
+                  ET.parse(file_name)
+              except ET.ParseError as exc:
+                  failures.append(f"{file_name}: {exc}")
+
+          if failures:
+              print("XML parse failures detected:")
+              print("\n".join(failures))
+              sys.exit(1)
+
+          print(f"Parsed {len(files)} tracked XML file(s) successfully.")
+          PY
+
+      - name: Check validation script syntax
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash -n scripts/validate-security-observatory.sh
+
+      - name: Check for blocked tracked files and auth artefacts
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          blocked_files="$(git ls-files | grep -E '(^|/)(\.env(\..*)?|[^/]+\.(key|pem|p12|pfx|jks|crt|cer))$|(^|/)(auth|sfdx-auth)[^/]*\.(json|txt)$|(^|/)(coverage|test-results|artifacts|tmp)/|(^|/)(tmp_|local_|debug_|test-results|junit|coverage)[^/]*\.(csv|json|txt|xml)$|(^|/)\.(sf|sfdx)/' || true)"
+          if [[ -n "$blocked_files" ]]; then
+            echo "Blocked tracked files detected:"
+            echo "$blocked_files"
+            exit 1
+          fi
+
+          auth_key_regex='sfdx''AuthUrl'
+          force_url_regex='force:/''/[^[:space:]]+'
+          blocked_content="$(git grep -n -I -E -e "$auth_key_regex" -e "$force_url_regex" -- . || true)"
+          if [[ -n "$blocked_content" ]]; then
+            echo "Blocked auth-style content detected:"
+            echo "$blocked_content"
+            exit 1
+          fi
+
+          echo "No blocked tracked files or auth-style content detected."

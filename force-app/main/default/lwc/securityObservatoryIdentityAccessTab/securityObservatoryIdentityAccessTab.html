@@ -1,0 +1,435 @@
+<template>
+  <section
+    class="identity-access-tab"
+    data-id="identity-access-tab-content"
+    aria-label="Identity and Access evidence"
+  >
+    <div
+      class="phase-one-anchor"
+      data-id="identity-access-tab-anchor"
+      aria-hidden="true"
+    ></div>
+
+    <header class="identity-access-header">
+      <p class="section-description" data-id="identity-access-intro">
+        Identity, session, login and permission evidence from the latest scan,
+        plus live checks run now.
+      </p>
+    </header>
+
+    <div
+      class="evidence-legend"
+      data-id="identity-evidence-legend"
+      aria-label="Evidence key"
+    >
+      <span><strong aria-hidden="true">&#8250;</strong> Opens evidence</span>
+      <span><strong aria-hidden="true">&#9888;</strong> Limited</span>
+      <span><strong aria-hidden="true">&#8856;</strong> Unavailable</span>
+      <span><strong aria-hidden="true">&ndash;</strong> Not assessed</span>
+    </div>
+
+    <section
+      class="identity-evidence-zone identity-live-zone"
+      data-id="identity-live-posture-zone"
+      aria-label="Current live posture"
+    >
+      <div class="identity-zone-header">
+        <div>
+          <h3>Current live posture</h3>
+          <p
+            class="section-description"
+            data-id="identity-live-posture-timestamp"
+          >
+            Checked {livePostureTimestampDisplay}.
+          </p>
+        </div>
+        <div class="live-posture-header-actions">
+          <span class={livePostureStatusClass}> {livePostureStatusLabel} </span>
+        </div>
+      </div>
+
+      <section
+        class="comparison-panel live-posture-panel"
+        data-id="live-posture-panel"
+      >
+        <template if:true={isLivePostureLoading}>
+          <lightning-spinner
+            alternative-text="Loading live security posture"
+          ></lightning-spinner>
+        </template>
+
+        <template if:true={livePostureError}>
+          <p class="comparison-inline-error" data-id="live-posture-error">
+            {livePostureError}
+          </p>
+        </template>
+
+        <p
+          class="comparison-inline-note live-posture-coverage-disclosure"
+          data-id="live-posture-coverage-disclosure"
+        >
+          Security Observatory does not currently verify individual Grant
+          Account Login Access grants.
+        </p>
+
+        <template if:true={hasLivePostureUnavailableCards}>
+          <details
+            class="live-posture-unavailable-summary"
+            data-id="live-posture-unavailable-summary"
+          >
+            <summary>
+              <span>{livePostureUnavailableSummaryLabel}</span>
+              <span class="live-posture-disclosure-action">
+                <span class="live-posture-disclosure-action-collapsed">
+                  Show details
+                </span>
+                <span class="live-posture-disclosure-action-expanded">
+                  Hide details
+                </span>
+              </span>
+            </summary>
+            <ul>
+              <template
+                for:each={livePostureUnavailableDetails}
+                for:item="detail"
+              >
+                <li key={detail.key}>
+                  <strong>{detail.label}:</strong> {detail.reason}
+                </li>
+              </template>
+            </ul>
+          </details>
+        </template>
+
+        <template if:true={hasLivePostureCards}>
+          <div class="live-posture-grid" data-id="live-posture-grid">
+            <template for:each={visibleLivePostureCards} for:item="card">
+              <article key={card.key} class={card.cardClass} data-id={card.key}>
+                <template if:true={card.isInteractive}>
+                  <button
+                    type="button"
+                    class={card.buttonClass}
+                    data-card-key={card.key}
+                    onclick={handleLivePostureSelect}
+                  >
+                    <div class="live-posture-card-header">
+                      <div>
+                        <p class="label">{card.windowLabel}</p>
+                        <h4>{card.label}</h4>
+                      </div>
+                    </div>
+                    <div class={card.bodyClass}>
+                      <div class="live-posture-value-row">
+                        <p class="live-posture-value">{card.displayValue}</p>
+                        <span class="live-posture-value-actions">
+                          <template if:true={card.showStateIcon}>
+                            <lightning-icon
+                              class={card.stateIconClass}
+                              icon-name={card.stateIconName}
+                              size="x-small"
+                              alternative-text={card.stateIconLabel}
+                            ></lightning-icon>
+                          </template>
+                          <lightning-icon
+                            icon-name="utility:chevronright"
+                            size="xx-small"
+                            alternative-text="Opens evidence"
+                          ></lightning-icon>
+                        </span>
+                      </div>
+                      <template if:false={card.hideExplanationOnCard}>
+                        <p class="live-posture-summary">{card.summary}</p>
+                        <template if:true={card.hasWarning}>
+                          <p class="comparison-inline-note">{card.warning}</p>
+                        </template>
+                      </template>
+                    </div>
+                  </button>
+                </template>
+
+                <template if:false={card.isInteractive}>
+                  <div class="live-posture-card-content">
+                    <div class="live-posture-card-header">
+                      <div>
+                        <p class="label">{card.windowLabel}</p>
+                        <h4>{card.label}</h4>
+                      </div>
+                    </div>
+                    <div class={card.bodyClass}>
+                      <div class="live-posture-value-row">
+                        <p class="live-posture-value">{card.displayValue}</p>
+                        <span class="live-posture-value-actions">
+                          <template if:true={card.showStateIcon}>
+                            <lightning-icon
+                              class={card.stateIconClass}
+                              icon-name={card.stateIconName}
+                              size="x-small"
+                              alternative-text={card.stateIconLabel}
+                            ></lightning-icon>
+                          </template>
+                          <template if:true={card.showWarningHelpText}>
+                            <lightning-helptext
+                              data-id="live-posture-warning-helptext"
+                              alternative-text="Show warning details"
+                              content={card.warningHelpText}
+                            ></lightning-helptext>
+                          </template>
+                        </span>
+                      </div>
+                      <template if:false={card.hideExplanationOnCard}>
+                        <p class="live-posture-summary">{card.summary}</p>
+                        <template if:true={card.hasWarning}>
+                          <p class="comparison-inline-note">{card.warning}</p>
+                        </template>
+                      </template>
+                    </div>
+                  </div>
+                </template>
+              </article>
+            </template>
+          </div>
+        </template>
+      </section>
+
+      <template if:true={canShowAutomatedFreezeAuditSection}>
+        <section
+          class="comparison-panel automated-freeze-panel"
+          data-id="automated-freeze-audit-panel"
+        >
+          <div class="comparison-panel-header">
+            <div>
+              <p class="label">Live Setup Audit Trail</p>
+              <div class="metric-heading-with-help">
+                <h3>{automatedFreezeAuditSectionLabel}</h3>
+                <lightning-helptext
+                  data-id="automated-freeze-audit-help"
+                  content={automatedFreezeAuditHelpText}
+                ></lightning-helptext>
+              </div>
+            </div>
+            <div class="automated-freeze-header-actions">
+              <span class={automatedFreezeAuditStatusClass}>
+                {automatedFreezeAuditStatusLabel}
+              </span>
+              <lightning-button
+                data-id="automated-freeze-refresh-button"
+                label="Refresh"
+                icon-name="utility:refresh"
+                onclick={handleAutomatedFreezeRefresh}
+                disabled={isAutomatedFreezeAuditLoading}
+              ></lightning-button>
+            </div>
+          </div>
+
+          <template if:true={isAutomatedFreezeAuditLoading}>
+            <lightning-spinner
+              alternative-text="Loading automated freeze audit rows"
+            ></lightning-spinner>
+          </template>
+
+          <template if:true={showAutomatedFreezeAuditUnavailableState}>
+            <p
+              class="comparison-inline-error"
+              data-id="automated-freeze-audit-error"
+            >
+              {automatedFreezeAuditUnavailableMessage}
+            </p>
+          </template>
+
+          <template if:true={hasAutomatedFreezeAuditRows}>
+            <div class="automated-freeze-table-wrapper">
+              <table
+                class="slds-table slds-table_cell-buffer slds-table_bordered automated-freeze-table"
+                data-id="automated-freeze-audit-table"
+              >
+                <thead>
+                  <tr class="slds-line-height_reset">
+                    <th scope="col">
+                      <div class="slds-truncate" title="Date">Date</div>
+                    </th>
+                    <th scope="col">
+                      <div class="slds-truncate" title="User">User</div>
+                    </th>
+                    <th scope="col">
+                      <div class="slds-truncate" title="Action">Action</div>
+                    </th>
+                    <th scope="col">
+                      <div class="slds-truncate" title="Section">Section</div>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <template for:each={automatedFreezeAuditRows} for:item="row">
+                    <tr key={row.rowKey}>
+                      <td>
+                        <div
+                          class="slds-truncate"
+                          title={row.observedAtDisplay}
+                        >
+                          {row.observedAtDisplay}
+                        </div>
+                      </td>
+                      <td>
+                        <div class="slds-truncate" title={row.user}>
+                          {row.user}
+                        </div>
+                      </td>
+                      <td>
+                        <div class="automated-freeze-action" title={row.action}>
+                          {row.action}
+                        </div>
+                      </td>
+                      <td>
+                        <div class="slds-truncate" title={row.section}>
+                          {row.section}
+                        </div>
+                      </td>
+                    </tr>
+                  </template>
+                </tbody>
+              </table>
+            </div>
+          </template>
+
+          <template if:true={showAutomatedFreezeAuditEmptyState}>
+            <p
+              class="automated-freeze-empty"
+              data-id="automated-freeze-audit-empty"
+            >
+              No Automated Process user freeze audit rows found in the last 24
+              hours.
+            </p>
+          </template>
+        </section>
+      </template>
+    </section>
+
+    <section
+      class="identity-evidence-zone selected-scan-evidence-zone"
+      data-id="selected-scan-evidence-zone"
+      aria-label="Latest scan evidence"
+    >
+      <div class="identity-zone-header">
+        <div>
+          <h3>Latest scan evidence</h3>
+          <p class="section-description" data-id="selected-scan-reference">
+            {selectedScanReferenceDisplay} &middot; {latestScanStatusLabel}
+            &middot; {latestScanEvidenceTimestampDisplay}
+          </p>
+          <p class="section-description" data-id="latest-scan-explanation">
+            Retained checkpoint from the latest scan &mdash; not live data or
+            cumulative history.
+          </p>
+        </div>
+      </div>
+
+      <div class="identity-access-section-list">
+        <template if:true={showUserExposureSection}>
+          <c-security-observatory-disclosure-section
+            data-id="identity-section-user-exposure"
+            section-key="userExposure"
+            title="Users, identity, sessions and logins"
+            count-label={userExposureCountLabel}
+            open={isUserExposureOpen}
+            onsectiontoggle={handleDisclosureToggle}
+          >
+            <template if:true={isUserExposureOpen}>
+              <div
+                class="identity-section-body"
+                data-id="identity-access-content"
+              >
+                <c-security-observatory-identity-metric-list
+                  list-data-id="identity-access-metric-list"
+                  metrics-data-id="identity-access-metrics"
+                  metric-family-context-data-id="identity-access-metric-family-context"
+                  metric-family-help-data-id="identity-access-metric-family-help"
+                  metric-family-help-text={identityAccessMetricFamilyHelpText}
+                  hide-help-controls
+                  metric-sections={userExposureMetricSections}
+                  onmetricselect={handleMetricSelect}
+                ></c-security-observatory-identity-metric-list>
+              </div>
+            </template>
+          </c-security-observatory-disclosure-section>
+        </template>
+
+        <template if:true={showApiEnabledSection}>
+          <c-security-observatory-disclosure-section
+            data-id="identity-section-api-enabled"
+            section-key="apiEnabled"
+            title="API access"
+            count-label={apiEnabledCountLabel}
+            open={isApiEnabledOpen}
+            onsectiontoggle={handleDisclosureToggle}
+          >
+            <template if:true={isApiEnabledOpen}>
+              <c-security-observatory-identity-metric-list
+                list-data-id="api-enabled-exposure-content"
+                metrics-data-id="api-enabled-exposure-metrics"
+                metric-family-context-data-id="api-enabled-exposure-metric-family-context"
+                metric-family-help-data-id="api-enabled-exposure-metric-family-help"
+                metric-family-help-text={permissionsDataExposureMetricFamilyHelpText}
+                hide-help-controls
+                flatten-sections
+                description="API Enabled exposure across users, profile grants, permission-set grants, admin users, stale users and integration users."
+                metric-sections={apiEnabledMetricSections}
+                onmetricselect={handleMetricSelect}
+              ></c-security-observatory-identity-metric-list>
+            </template>
+          </c-security-observatory-disclosure-section>
+        </template>
+
+        <template if:true={showOauthUserExposureSection}>
+          <c-security-observatory-disclosure-section
+            data-id="identity-section-oauth-user-exposure"
+            section-key="oauthUserExposure"
+            title="OAuth authorisations"
+            count-label={oauthUserExposureCountLabel}
+            open={isOauthUserExposureOpen}
+            onsectiontoggle={handleDisclosureToggle}
+          >
+            <template if:true={isOauthUserExposureOpen}>
+              <c-security-observatory-identity-metric-list
+                list-data-id="oauth-user-exposure-content"
+                metrics-data-id="oauth-user-exposure-metrics"
+                metric-family-context-data-id="oauth-user-exposure-metric-family-context"
+                metric-family-help-data-id="oauth-user-exposure-metric-family-help"
+                metric-family-help-text={oauthUserExposureMetricFamilyHelpText}
+                hide-help-controls
+                flatten-sections
+                description="Retained OAuth authorisation evidence for inactive or frozen users, split between affected users and authorisation records."
+                metric-sections={oauthUserExposureMetricSections}
+                onmetricselect={handleMetricSelect}
+              ></c-security-observatory-identity-metric-list>
+            </template>
+          </c-security-observatory-disclosure-section>
+        </template>
+
+        <template if:true={showPermissionDataAccessRiskSection}>
+          <c-security-observatory-disclosure-section
+            data-id="identity-section-permission-data-access-risk"
+            section-key="permissionDataAccessRisk"
+            title="Permissions and data access"
+            count-label={permissionDataAccessRiskCountLabel}
+            open={isPermissionDataAccessRiskOpen}
+            onsectiontoggle={handleDisclosureToggle}
+          >
+            <template if:true={isPermissionDataAccessRiskOpen}>
+              <c-security-observatory-identity-metric-list
+                list-data-id="permissions-data-exposure-content"
+                metrics-data-id="permissions-data-exposure-metrics"
+                metric-family-context-data-id="permissions-data-exposure-metric-family-context"
+                metric-family-help-data-id="permissions-data-exposure-metric-family-help"
+                metric-family-help-text={permissionsDataExposureMetricFamilyHelpText}
+                hide-help-controls
+                description="High-risk permissions, broad data access and export-style exposure metrics."
+                metric-sections={permissionDataAccessMetricSections}
+                onmetricselect={handleMetricSelect}
+              ></c-security-observatory-identity-metric-list>
+            </template>
+          </c-security-observatory-disclosure-section>
+        </template>
+      </div>
+    </section>
+  </section>
+</template>

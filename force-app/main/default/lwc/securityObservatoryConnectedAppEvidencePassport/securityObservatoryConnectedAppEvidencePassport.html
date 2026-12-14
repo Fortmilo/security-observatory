@@ -1,0 +1,272 @@
+<template>
+  <section
+    role="dialog"
+    tabindex="-1"
+    aria-modal="true"
+    aria-labelledby="connected-app-evidence-passport-heading"
+    class="slds-modal slds-fade-in-open"
+  >
+    <div class="slds-modal__container connected-app-evidence-passport">
+      <header class="slds-modal__header">
+        <button
+          class="slds-button slds-button_icon slds-modal__close"
+          title="Close"
+          type="button"
+          onclick={handleClose}
+        >
+          <lightning-icon
+            icon-name="utility:close"
+            alternative-text="Close"
+            size="small"
+          ></lightning-icon>
+        </button>
+        <h2
+          id="connected-app-evidence-passport-heading"
+          class="slds-modal__title slds-hyphenate"
+        >
+          {passportTitle}
+        </h2>
+        <p class="passport-app-name">{appName}</p>
+      </header>
+
+      <div class="slds-modal__content slds-p-around_medium passport-body">
+        <section class="passport-section passport-help">
+          <h3>Evidence and limitations</h3>
+          <p
+            class="passport-context-note"
+            data-id="connected-app-evidence-passport-help"
+          >
+            {helpText}
+          </p>
+        </section>
+
+        <section
+          class="passport-section"
+          data-id="passport-identity-source-section"
+        >
+          <h3>Identity and retained source</h3>
+          <dl class="passport-summary-grid">
+            <div>
+              <dt>App / Source Name</dt>
+              <dd>{sourceName}</dd>
+            </div>
+            <div>
+              <dt>Source Type</dt>
+              <dd>{sourceType}</dd>
+            </div>
+            <div>
+              <dt>Source Object</dt>
+              <dd>{sourceObject}</dd>
+            </div>
+            <div>
+              <dt>Status</dt>
+              <dd>{sourceStatus}</dd>
+            </div>
+            <div>
+              <dt>Last Observed</dt>
+              <dd>{lastObserved}</dd>
+            </div>
+            <div>
+              <dt>Source Org</dt>
+              <dd>{sourceOrg}</dd>
+            </div>
+            <div>
+              <dt>Evidence State</dt>
+              <dd>{evidenceState}</dd>
+            </div>
+            <div>
+              <dt>Native Reference</dt>
+              <dd>{nativeReference}</dd>
+            </div>
+          </dl>
+        </section>
+
+        <section
+          class="passport-section"
+          data-id="passport-governance-context-section"
+        >
+          <h3>Governance context</h3>
+          <dl class="passport-summary-grid">
+            <div>
+              <dt>Purpose</dt>
+              <dd>{purpose}</dd>
+            </div>
+            <div>
+              <dt>Review Status</dt>
+              <dd>{reviewStatus}</dd>
+            </div>
+            <div>
+              <dt>Last Reviewed Date</dt>
+              <dd>{lastReviewedDate}</dd>
+            </div>
+            <div>
+              <dt>Business Owner</dt>
+              <dd>{businessOwner}</dd>
+            </div>
+            <div>
+              <dt>Technical Owner</dt>
+              <dd>{technicalOwner}</dd>
+            </div>
+          </dl>
+        </section>
+
+        <section class="passport-section" data-id="passport-usage-section">
+          <h3>OAuth and usage context</h3>
+          <p
+            class="passport-context-note"
+            data-id="passport-usability-boundary"
+          >
+            {credentialUsabilityBoundary}
+          </p>
+          <dl
+            class="passport-summary-grid"
+            data-id="passport-oauth-evidence-dimensions"
+          >
+            <div>
+              <dt>Retained grants requiring review</dt>
+              <dd>{retainedGrantSummary}</dd>
+            </div>
+            <div>
+              <dt>Principals / Users</dt>
+              <dd>{principalSummary}</dd>
+            </div>
+            <div>
+              <dt>Inactive / Frozen Associations</dt>
+              <dd>{inactiveAssociationSummary}</dd>
+            </div>
+            <div>
+              <dt>Governance / Rotation Posture</dt>
+              <dd>{governanceRotationSummary}</dd>
+            </div>
+            <div>
+              <dt>Source Status / Limitation</dt>
+              <dd>{sourceBoundarySummary}</dd>
+            </div>
+          </dl>
+          <p
+            class="passport-context-note"
+            data-id="passport-source-next-action"
+          >
+            <strong>Next action:</strong> {sourceBoundaryAction}
+          </p>
+          <template if:true={hasUsages}>
+            <div class="passport-related-list">
+              <template for:each={usageRows} for:item="usage">
+                <div key={usage.id} class="passport-related-row">
+                  <div>
+                    <strong>{usage.usageNameDisplay}</strong>
+                    <p>{usage.usageUserDisplay}</p>
+                  </div>
+                  <div>
+                    <strong>{usage.usageStatusDisplay}</strong>
+                    <p>{usage.usageContextDisplay}</p>
+                  </div>
+                  <div>
+                    <strong>{usage.usageCountDisplay}</strong>
+                    <p>{usage.lastUsedDisplay}</p>
+                  </div>
+                </div>
+              </template>
+            </div>
+          </template>
+          <template if:false={hasUsages}>
+            <p class="passport-empty-text">
+              No retained OAuth usage rows are available for this Connected App
+              evidence view.
+            </p>
+          </template>
+        </section>
+
+        <section class="passport-section" data-id="passport-related-section">
+          <h3>Related evidence</h3>
+
+          <h4>Related source rows</h4>
+          <template if:true={hasSources}>
+            <div class="passport-related-list">
+              <template for:each={sourceRows} for:item="source">
+                <div key={source.id} class="passport-related-row">
+                  <div>
+                    <strong>{source.sourceNameDisplay}</strong>
+                    <p>{source.sourceTypeDisplay}</p>
+                  </div>
+                  <div>
+                    <strong>{source.sourceStatusDisplay}</strong>
+                    <p>{source.sourceOrgDisplay}</p>
+                  </div>
+                  <div>
+                    <strong>{source.lastSeenDisplay}</strong>
+                    <p>{source.sourceObjectLabel}</p>
+                  </div>
+                </div>
+              </template>
+            </div>
+          </template>
+          <template if:false={hasSources}>
+            <p class="passport-empty-text">
+              No related retained source rows are available for this Connected
+              App evidence view.
+            </p>
+          </template>
+
+          <h4>Related usage rows</h4>
+          <template if:true={hasUsages}>
+            <p class="passport-context-note">
+              Usage rows above are retained OAuth summaries linked to this app.
+            </p>
+          </template>
+          <template if:false={hasUsages}>
+            <p class="passport-empty-text">
+              No related retained usage rows are available for this Connected
+              App evidence view.
+            </p>
+          </template>
+
+          <h4>Related finding rows</h4>
+          <template if:true={hasFindings}>
+            <div class="passport-related-list">
+              <template for:each={findingRows} for:item="finding">
+                <div key={finding.id} class="passport-related-row">
+                  <div>
+                    <strong>{finding.title}</strong>
+                    <p>{finding.categoryDisplay}</p>
+                  </div>
+                  <div>
+                    <strong>{finding.severity}</strong>
+                    <p>{finding.evidenceStatusDisplay}</p>
+                  </div>
+                  <div>
+                    <strong>{finding.sourceRecordDisplay}</strong>
+                    <p>{finding.sourceContextDisplay}</p>
+                  </div>
+                </div>
+              </template>
+            </div>
+          </template>
+          <template if:false={hasFindings}>
+            <p class="passport-empty-text">
+              No linked findings are available for this retained Connected App
+              evidence view.
+            </p>
+          </template>
+        </section>
+
+        <section class="passport-section" data-id="passport-gaps-section">
+          <h3>Coverage and evidence limitations</h3>
+          <ul class="passport-gap-list">
+            <template for:each={gapRows} for:item="gap">
+              <li key={gap.key}>{gap.label}</li>
+            </template>
+          </ul>
+        </section>
+      </div>
+
+      <footer class="slds-modal__footer">
+        <lightning-button
+          label="Close"
+          onclick={handleClose}
+        ></lightning-button>
+      </footer>
+    </div>
+  </section>
+  <div class="slds-backdrop slds-backdrop_open"></div>
+</template>

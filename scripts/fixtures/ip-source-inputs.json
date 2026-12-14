@@ -1,0 +1,16 @@
+{
+  "IPV4": "203.0.113.77",
+  "IPV6": "2001:db8:85a3::8a2e:370:7334",
+  "FULL_IPV6": "2001:db8:0:0:0:0:2:1",
+  "MAPPED_IPV6": "::ffff:203.0.113.77",
+  "NAT64_IPV6": "64:ff9b::203.0.113.77",
+  "SCOPED_IPV6": "2001:db8::77%eth0",
+  "MAPPED_ZERO_IPV6": "::ffff:0:203.0.113.77",
+  "LOOPBACK": "127.0.0.1",
+  "SHORT_IPV6": "2001:db8::1",
+  "IPV6_LOOPBACK": "::1",
+  "COMPRESSED_PAIR": "1::1",
+  "ALL_ALPHA_IPV6": "2001:db8::beef",
+  "MIXED_IPV6": "2001:db8::ca9e",
+  "LINK_LOCAL_IPV6": "fe80::dead"
+}

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Coverage_Type__c</fullName>
+    <description
+  >Reviewed coverage disposition copied to the runtime registry-control row.</description>
+    <label>Coverage Type</label>
+    <required>true</required>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Automated</fullName>
+                <default>false</default>
+                <label>Automated</label>
+            </value>
+            <value>
+                <fullName>Partial Evidence</fullName>
+                <default>false</default>
+                <label>Partial Evidence</label>
+            </value>
+            <value>
+                <fullName>Manual Required</fullName>
+                <default>false</default>
+                <label>Manual Required</label>
+            </value>
+            <value>
+                <fullName>Extended Check</fullName>
+                <default>false</default>
+                <label>Extended Check</label>
+            </value>
+            <value>
+                <fullName>Not Covered</fullName>
+                <default>false</default>
+                <label>Not Covered</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

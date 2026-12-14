@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>SourceType__c</fullName>
+    <label>Source Type</label>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>true</sorted>
+            <value><fullName>Certificate</fullName><default>false</default><label>Certificate</label></value>
+            <value><fullName>Connected App</fullName><default>false</default><label>Connected App</label></value>
+            <value><fullName>External Client App</fullName><default>false</default><label>External Client App</label></value>
+            <value><fullName>External Credential</fullName><default>false</default><label>External Credential</label></value>
+            <value><fullName>Named Credential</fullName><default>false</default><label>Named Credential</label></value>
+            <value><fullName>Network</fullName><default>false</default><label>Network</label></value>
+            <value><fullName>OAuth Token</fullName><default>false</default><label>OAuth Token</label></value>
+            <value><fullName>Package License</fullName><default>false</default><label>Package License</label></value>
+            <value><fullName>Permission Set License</fullName><default>false</default><label>Permission Set License</label></value>
+            <value><fullName>Salesforce Feature</fullName><default>false</default><label>Salesforce Feature</label></value>
+            <value><fullName>Salesforce User License</fullName><default>false</default><label>Salesforce User License</label></value>
+            <value><fullName>Site</fullName><default>false</default><label>Site</label></value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

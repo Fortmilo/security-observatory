@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <deploymentStatus>Deployed</deploymentStatus>
+    <description
+  >Stores one Security Observatory scan run. No secrets, access tokens, session IDs, certificate bodies or raw sensitive payloads must be stored on this object.</description>
+    <enableActivities>false</enableActivities>
+    <enableBulkApi>true</enableBulkApi>
+    <enableFeeds>false</enableFeeds>
+    <enableHistory>true</enableHistory>
+    <enableLicensing>false</enableLicensing>
+    <enableReports>true</enableReports>
+    <enableSearch>true</enableSearch>
+    <enableSharing>true</enableSharing>
+    <label>Security Scan</label>
+    <nameField>
+        <displayFormat>SCAN-{000000}</displayFormat>
+        <label>Security Scan Number</label>
+        <startingNumber>1</startingNumber>
+        <type>AutoNumber</type>
+    </nameField>
+    <pluralLabel>Security Scans</pluralLabel>
+    <sharingModel>ReadWrite</sharingModel>
+</CustomObject>

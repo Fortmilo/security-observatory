@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Safe_Retention_Range</fullName>
+    <active>true</active>
+    <description
+  >Enforces the administrator-selected completed-scan range and authoritative compatibility ceiling outside the dashboard save path.</description>
+    <errorConditionFormula>OR(
+    RetentionCompletedScans__c &lt; 1,
+    RetentionCompletedScans__c &gt; 10,
+    NOT(MaxRetentionCompletedScans__c = 10)
+)</errorConditionFormula>
+    <errorMessage
+  >Retained completed scans must be from 1 to 10, and the compatibility maximum must be 10.</errorMessage>
+</ValidationRule>

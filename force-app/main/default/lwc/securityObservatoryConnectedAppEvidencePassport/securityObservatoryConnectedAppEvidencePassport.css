@@ -1,0 +1,147 @@
+:host {
+  --soc-page-background: var(--slds-g-color-surface-1, #f8f9fb);
+  --soc-surface-primary: var(--slds-g-color-surface-container-1, #ffffff);
+  --soc-surface-muted: var(--slds-g-color-surface-container-2, #f8f9fb);
+  --soc-surface-neutral: var(--slds-g-color-surface-container-3, #f3f3f3);
+  --soc-border-primary: var(--slds-g-color-border-1, #dddbda);
+  --soc-border-control: var(--slds-g-color-border-2, #d8dde6);
+  --soc-text-primary: var(--slds-g-color-on-surface-3, #181818);
+  --soc-text-body: var(--slds-g-color-on-surface-2, #3e3e3c);
+  --soc-text-subtle: var(--slds-g-color-on-surface-1, #706e6b);
+  --soc-backdrop: rgba(8, 7, 7, 0.45);
+  --slds-c-card-color-background: var(--soc-surface-primary);
+  --slds-c-card-color-border: var(--soc-border-primary);
+  --slds-c-button-neutral-color-background: var(--soc-surface-primary);
+  --slds-c-button-neutral-color-background-hover: var(--soc-surface-muted);
+  --slds-c-button-neutral-color-border: var(--soc-border-control);
+  --slds-c-button-neutral-text-color: var(--soc-text-primary);
+  background: var(--soc-page-background);
+  color: var(--soc-text-primary);
+}
+
+.connected-app-evidence-passport {
+  max-width: 64rem;
+}
+
+.slds-modal__container {
+  color: var(--soc-text-primary);
+}
+
+.slds-modal__header,
+.slds-modal__content,
+.slds-modal__footer {
+  background: var(--soc-surface-primary);
+  color: var(--soc-text-primary);
+}
+
+.slds-modal__header {
+  border-bottom-color: var(--soc-border-primary);
+}
+
+.slds-modal__footer {
+  border-top-color: var(--soc-border-primary);
+}
+
+.slds-modal__close {
+  color: var(--soc-text-primary);
+}
+
+.slds-backdrop {
+  background: var(--soc-backdrop);
+}
+
+.passport-app-name {
+  margin: 0.25rem 0 0;
+  color: var(--soc-text-body);
+}
+
+.passport-body {
+  display: grid;
+  gap: 1rem;
+}
+
+.passport-section {
+  border-bottom: 1px solid var(--soc-border-primary);
+  padding: 0 0 1rem;
+}
+
+.passport-section:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.passport-section h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 0 0 0.75rem;
+}
+
+.passport-section h4 {
+  font-size: 0.875rem;
+  font-weight: 700;
+  margin: 0.75rem 0 0.5rem;
+}
+
+.passport-summary-grid {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  margin: 0;
+}
+
+.passport-summary-grid div,
+.passport-related-row {
+  min-width: 0;
+}
+
+.passport-summary-grid dt {
+  color: var(--soc-text-subtle);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+}
+
+.passport-summary-grid dd {
+  margin: 0.125rem 0 0;
+  overflow-wrap: anywhere;
+}
+
+.passport-related-list {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.passport-related-row {
+  align-items: start;
+  background: var(--soc-surface-neutral);
+  border-radius: 0.25rem;
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr);
+  padding: 0.75rem;
+}
+
+.passport-related-row p {
+  margin: 0.125rem 0 0;
+  overflow-wrap: anywhere;
+}
+
+.passport-empty-text,
+.passport-context-note {
+  color: var(--soc-text-body);
+  margin: 0;
+}
+
+.passport-gap-list {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.passport-gap-list li + li {
+  margin-top: 0.25rem;
+}
+
+@media (max-width: 48rem) {
+  .passport-related-row {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>AssetSourceKey__c</fullName>
+    <description>Stable unique key used by scanners to upsert source records without creating duplicates.</description>
+    <externalId>true</externalId>
+    <label>Asset Source Key</label>
+    <length>255</length>
+    <required>true</required>
+    <trackHistory>true</trackHistory>
+    <type>Text</type>
+    <unique>true</unique>
+</CustomField>

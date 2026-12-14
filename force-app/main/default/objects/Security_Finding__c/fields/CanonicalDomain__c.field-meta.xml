@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>CanonicalDomain__c</fullName>
+    <description
+  >Product-owned canonical Findings domain for exact selected-scan filtering. Derived from retained classification evidence.</description>
+    <externalId>false</externalId>
+    <label>Canonical Domain</label>
+    <length>24</length>
+    <required>false</required>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

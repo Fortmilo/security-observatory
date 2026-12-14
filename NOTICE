@@ -1,0 +1,20 @@
+Fortmilo Security Observatory
+Copyright © 2026 Luca Pacini
+
+Fortmilo-authored application and source material are licensed under the
+Apache License, Version 2.0. See LICENSE.
+
+Security Benchmark for Salesforce (SBS)
+Source project: https://github.com/Salesforce-Security-Benchmark/docs-site
+Licence: Creative Commons Attribution-ShareAlike 4.0 International
+(CC BY-SA 4.0)
+Licence URL: https://creativecommons.org/licenses/by-sa/4.0/
+
+Where Security Observatory displays or exports SBS-derived text, Fortmilo modifies
+that text through its safe-processing pipeline, including trimming,
+length-bounding, sanitisation, redaction and export hardening. The retained SBS
+version is identified where it is available.
+
+The CC BY-SA 4.0 notice applies to SBS-derived content. It does not relicense
+the whole repository or Fortmilo-authored application/source material. No
+endorsement, formal legal certification or compliance conclusion is claimed.

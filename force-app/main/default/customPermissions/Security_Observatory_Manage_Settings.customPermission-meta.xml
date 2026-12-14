@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomPermission xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description
+  >Allows an explicitly approved user to manage the single Security Observatory runtime settings override from the dashboard.</description>
+    <label>Manage Security Observatory Settings</label>
+</CustomPermission>

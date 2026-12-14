@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Family_Rank__c</fullName>
+    <description
+  >Positive contiguous family rank within one control mapping; blank for Manual Required or Not Covered rows.</description>
+    <label>Family Rank</label>
+    <precision>4</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <type>Number</type>
+</CustomField>

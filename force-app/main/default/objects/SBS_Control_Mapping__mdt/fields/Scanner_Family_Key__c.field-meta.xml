@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Scanner_Family_Key__c</fullName>
+    <description
+  >Approved Observatory scanner-family key; blank for Manual Required or Not Covered rows.</description>
+    <label>Scanner Family Key</label>
+    <length>80</length>
+    <required>false</required>
+    <type>Text</type>
+</CustomField>

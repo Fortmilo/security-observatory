@@ -1,0 +1,289 @@
+<template>
+  <c-security-observatory-disclosure-section
+    data-id="integration-metric-group"
+    section-key={sectionKey}
+    title={sectionLabel}
+    count-label={countLabel}
+    open={isOpen}
+    onsectiontoggle={handleDisclosureToggle}
+  >
+    <template if:true={isOpen}>
+      <div
+        class="dashboard-domain-content"
+        data-id={contentDataId}
+        data-section-focus-id="integration-metric-group-content"
+        tabindex="-1"
+      >
+        <p class="section-description">{description}</p>
+
+        <template if:true={hasSectionEvidenceWarning}>
+          <p
+            class="section-evidence-warning"
+            data-id="section-evidence-warning"
+          >
+            <lightning-icon
+              icon-name="utility:warning"
+              size="x-small"
+              alternative-text="Limited evidence"
+            ></lightning-icon>
+            <strong>{sectionEvidenceWarningLabel}</strong>
+            &mdash; {sectionEvidenceWarningMessage}
+          </p>
+        </template>
+
+        <template if:true={hasMetrics}>
+          <section
+            class="metric-grid"
+            data-id={metricsDataId}
+            aria-label="Selected scan metrics"
+          >
+            <template for:each={decoratedMetrics} for:item="metric">
+              <article key={metric.metricKey} class={metric.cssClass}>
+                <template if:true={metric.isSelectable}>
+                  <button
+                    class="metric-button"
+                    type="button"
+                    data-metric-key={metric.metricKey}
+                    onclick={handleMetricSelect}
+                  >
+                    <span class="metric-label">{metric.metricLabel}</span>
+                    <span class="metric-value-row">
+                      <span class="metric-value">{metric.displayValue}</span>
+                      <lightning-icon
+                        icon-name="utility:chevronright"
+                        size="xx-small"
+                        alternative-text="Opens evidence"
+                      ></lightning-icon>
+                    </span>
+                    <template if:true={metric.showEvidenceIcon}>
+                      <lightning-icon
+                        class="metric-state-icon"
+                        icon-name={metric.evidenceIconName}
+                        size="x-small"
+                        alternative-text={metric.evidenceStateLabel}
+                        title={metric.evidenceStateTitle}
+                      ></lightning-icon>
+                    </template>
+                    <template if:true={metric.hasFooterDisplay}>
+                      <span class="metric-footer">
+                        <template if:true={metric.hasSeverityDisplay}>
+                          <span class="metric-severity">
+                            {metric.severityDisplay}
+                          </span>
+                        </template>
+                        <template if:true={metric.hasEvidenceStateBadge}>
+                          <span
+                            class={metric.evidenceStateClass}
+                            data-id={metric.evidenceStateDataId}
+                            title={metric.evidenceStateTitle}
+                            aria-label={metric.evidenceStateTitle}
+                          >
+                            {metric.evidenceStateLabel}
+                          </span>
+                        </template>
+                        <template if:true={metric.showDetailBadge}>
+                          <span class="metric-drilldown-status">
+                            {metric.detailBadge}
+                          </span>
+                        </template>
+                        <template if:true={metric.showAggregateOnlyMessage}>
+                          <span class="metric-aggregate-only">
+                            {metric.aggregateOnlyMessage}
+                          </span>
+                        </template>
+                      </span>
+                    </template>
+                  </button>
+                </template>
+                <template if:false={metric.isSelectable}>
+                  <div
+                    class="metric-static-card"
+                    data-metric-key={metric.metricKey}
+                  >
+                    <span class="metric-label">{metric.metricLabel}</span>
+                    <span class="metric-value-row">
+                      <span class="metric-value">{metric.displayValue}</span>
+                    </span>
+                    <template if:true={metric.showEvidenceIcon}>
+                      <lightning-icon
+                        class="metric-state-icon"
+                        icon-name={metric.evidenceIconName}
+                        size="x-small"
+                        alternative-text={metric.evidenceStateLabel}
+                        title={metric.evidenceStateTitle}
+                      ></lightning-icon>
+                    </template>
+                    <template if:true={metric.hasFooterDisplay}>
+                      <span class="metric-footer">
+                        <template if:true={metric.hasSeverityDisplay}>
+                          <span class="metric-severity">
+                            {metric.severityDisplay}
+                          </span>
+                        </template>
+                        <template if:true={metric.hasEvidenceStateBadge}>
+                          <span
+                            class={metric.evidenceStateClass}
+                            data-id={metric.evidenceStateDataId}
+                            title={metric.evidenceStateTitle}
+                            aria-label={metric.evidenceStateTitle}
+                          >
+                            {metric.evidenceStateLabel}
+                          </span>
+                        </template>
+                        <template if:true={metric.showDetailBadge}>
+                          <span class="metric-drilldown-status">
+                            {metric.detailBadge}
+                          </span>
+                        </template>
+                        <template if:true={metric.showAggregateOnlyMessage}>
+                          <span class="metric-aggregate-only">
+                            {metric.aggregateOnlyMessage}
+                          </span>
+                        </template>
+                      </span>
+                    </template>
+                  </div>
+                </template>
+                <template if:true={metric.sourceComparison}>
+                  <p
+                    class="section-description"
+                    data-id="named-credential-source-comparison"
+                  >
+                    {metric.sourceComparison}
+                  </p>
+                </template>
+              </article>
+            </template>
+          </section>
+        </template>
+
+        <template if:true={showGroupEmptyState}>
+          <p class="integration-empty-state" data-id="integration-empty-state">
+            {groupEmptyStateMessage}
+          </p>
+        </template>
+
+        <template if:true={showConnectedAppInventory}>
+          <section
+            class="dashboard-domain-subsection"
+            data-id="connected-apps-inventory-subsection"
+            tabindex="-1"
+          >
+            <div>
+              <h3>Current application inventory</h3>
+              <p class="section-description">
+                Current sanitised inventory; not selected-scan evidence.
+              </p>
+              <template if:true={currentInventoryTimestamp}>
+                <p class="section-description">
+                  Observed: {currentInventoryTimestamp}
+                </p>
+              </template>
+            </div>
+
+            <div class="inventory-summary" data-id="inventory-unit-summary">
+              <span>{observedConnectedAppMetadataCountLabel}</span>
+              <span>{connectedAppInventoryCountLabel}</span>
+            </div>
+
+            <div class="section-header">
+              <h3>Inventory</h3>
+            </div>
+
+            <template if:true={hasConnectedAppInventoryRows}>
+              <div class="table-export-action">
+                <lightning-button
+                  data-id="connected-app-inventory-export"
+                  label="Export current application inventory CSV"
+                  title={connectedAppInventoryExportTitle}
+                  disabled={exportInProgress}
+                  onclick={handleConnectedAppInventoryExport}
+                ></lightning-button>
+              </div>
+              <c-soc-table-shell
+                data-id="connected-apps-inventory-table"
+                key-field="id"
+                rows={connectedAppInventoryRows}
+                columns={connectedAppInventoryColumns}
+                onrowaction={handleConnectedAppInventoryRowAction}
+              >
+              </c-soc-table-shell>
+            </template>
+
+            <template if:true={applicationHasMore}>
+              <lightning-button
+                data-id="application-load-more"
+                label="Load More"
+                disabled={applicationPageLoading}
+                onclick={handleApplicationLoadMore}
+              ></lightning-button>
+            </template>
+
+            <template if:true={showConnectedAppInventoryEmptyState}>
+              <p
+                class="integration-empty-state"
+                data-id="connected-apps-inventory-empty"
+              >
+                {resolvedConnectedAppInventoryEmptyStateMessage}
+              </p>
+            </template>
+          </section>
+        </template>
+
+        <template if:true={showAssetUsage}>
+          <section
+            class="dashboard-domain-subsection"
+            data-id="asset-usage-subsection"
+          >
+            <p class="section-description">
+              Selected-scan sanitised OAuth evidence by application and user.
+              Rows labelled Observed authorisation are individual observed
+              authorisations. Rows labelled OAuth usage summary are historical
+              summaries, not individual authorisations. Token values and session
+              identifiers are never stored or shown.
+            </p>
+
+            <div class="section-header">
+              <h3>OAuth retained evidence</h3>
+              <span>{oauthAuthorisationRetentionLabel}</span>
+            </div>
+
+            <template if:true={hasAssetUsageRows}>
+              <div class="table-export-action">
+                <lightning-button
+                  data-id="oauth-usage-export"
+                  label="Export selected-scan OAuth usage CSV"
+                  title={oauthUsageExportTitle}
+                  disabled={exportInProgress}
+                  onclick={handleOauthUsageExport}
+                ></lightning-button>
+              </div>
+              <c-soc-table-shell
+                data-id="oauth-usage-table"
+                key-field="id"
+                rows={assetUsages}
+                columns={usageColumns}
+              >
+              </c-soc-table-shell>
+            </template>
+
+            <template if:true={oauthUsageHasMore}>
+              <lightning-button
+                data-id="oauth-usage-load-more"
+                label="Load More"
+                disabled={oauthUsagePageLoading}
+                onclick={handleOauthUsageLoadMore}
+              ></lightning-button>
+            </template>
+
+            <template if:true={showAssetUsageEmptyState}>
+              <p class="integration-empty-state" data-id="oauth-usage-empty">
+                {resolvedAssetUsageEmptyStateMessage}
+              </p>
+            </template>
+          </section>
+        </template>
+      </div>
+    </template>
+  </c-security-observatory-disclosure-section>
+</template>

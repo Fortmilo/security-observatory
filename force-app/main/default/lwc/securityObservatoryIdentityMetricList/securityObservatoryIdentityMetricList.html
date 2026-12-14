@@ -1,0 +1,336 @@
+<template>
+  <div class="identity-metric-list" data-id={listDataId}>
+    <template if:true={description}>
+      <p class="section-description">{description}</p>
+    </template>
+
+    <template if:false={hideHelpControls}>
+      <template if:true={showMetricFamilyHelp}>
+        <div
+          class="metric-heading-with-help"
+          data-id={metricFamilyContextDataId}
+        >
+          <p class="label">Metric tile family help</p>
+          <lightning-helptext
+            data-id={metricFamilyHelpDataId}
+            content={metricFamilyHelpText}
+          ></lightning-helptext>
+        </div>
+      </template>
+    </template>
+
+    <template if:true={showFlattenedMetrics}>
+      <section
+        class="section-grid dashboard-domain-grid"
+        data-id={metricsDataId}
+        data-section-key={flatSectionKey}
+      >
+        <div class="metric-grid">
+          <template for:each={flatMetrics} for:item="metric">
+            <article key={metric.metricKey} class={metric.cssClass}>
+              <template if:false={hideHelpControls}>
+                <template if:true={metric.hasHelpText}>
+                  <lightning-helptext
+                    class="metric-help"
+                    data-id={metric.helpDataId}
+                    content={metric.helpText}
+                  ></lightning-helptext>
+                </template>
+              </template>
+              <template if:false={metric.isNotSelectable}>
+                <button
+                  class="metric-button"
+                  type="button"
+                  data-metric-key={metric.metricKey}
+                  onclick={handleMetricSelect}
+                >
+                  <span class="metric-label">{metric.metricLabel}</span>
+                  <span class="metric-value-row">
+                    <span class="metric-value">{metric.displayValue}</span>
+                    <lightning-icon
+                      icon-name="utility:chevronright"
+                      size="xx-small"
+                      alternative-text="Opens evidence"
+                    ></lightning-icon>
+                  </span>
+                  <template if:true={metric.showEvidenceIcon}>
+                    <lightning-icon
+                      class="metric-state-icon"
+                      icon-name={metric.evidenceIconName}
+                      size="x-small"
+                      alternative-text={metric.evidenceStateLabel}
+                      title={metric.evidenceStateTitle}
+                    ></lightning-icon>
+                  </template>
+                  <template if:true={metric.hasFooterDisplay}>
+                    <span class="metric-footer">
+                      <template if:true={metric.hasSeverityDisplay}>
+                        <span class="metric-severity">
+                          {metric.severityDisplay}
+                        </span>
+                      </template>
+                      <template if:true={metric.hasEvidenceStateBadge}>
+                        <span
+                          class={metric.evidenceStateClass}
+                          data-id={metric.evidenceStateDataId}
+                          title={metric.evidenceStateTitle}
+                          aria-label={metric.evidenceStateTitle}
+                        >
+                          {metric.evidenceStateLabel}
+                        </span>
+                      </template>
+                      <template if:true={metric.showAggregateOnlyMessage}>
+                        <span class="metric-drilldown-status">
+                          {metric.aggregateOnlyMessage}
+                        </span>
+                      </template>
+                      <template if:true={metric.showDetailBadge}>
+                        <span class="metric-drilldown-status">
+                          {metric.detailBadge}
+                        </span>
+                      </template>
+                    </span>
+                  </template>
+                </button>
+              </template>
+              <template if:true={metric.isNotSelectable}>
+                <div
+                  class="metric-button metric-display"
+                  data-metric-key={metric.metricKey}
+                >
+                  <span class="metric-label">{metric.metricLabel}</span>
+                  <span class="metric-value-row">
+                    <span class="metric-value">{metric.displayValue}</span>
+                  </span>
+                  <template if:true={metric.showEvidenceIcon}>
+                    <lightning-icon
+                      class="metric-state-icon"
+                      icon-name={metric.evidenceIconName}
+                      size="x-small"
+                      alternative-text={metric.evidenceStateLabel}
+                      title={metric.evidenceStateTitle}
+                    ></lightning-icon>
+                  </template>
+                  <template if:true={metric.hasFooterDisplay}>
+                    <span class="metric-footer">
+                      <template if:true={metric.hasSeverityDisplay}>
+                        <span class="metric-severity">
+                          {metric.severityDisplay}
+                        </span>
+                      </template>
+                      <template if:true={metric.hasEvidenceStateBadge}>
+                        <span
+                          class={metric.evidenceStateClass}
+                          data-id={metric.evidenceStateDataId}
+                          title={metric.evidenceStateTitle}
+                          aria-label={metric.evidenceStateTitle}
+                        >
+                          {metric.evidenceStateLabel}
+                        </span>
+                      </template>
+                      <template if:true={metric.showAggregateOnlyMessage}>
+                        <span class="metric-drilldown-status">
+                          {metric.aggregateOnlyMessage}
+                        </span>
+                      </template>
+                      <template if:true={metric.showDetailBadge}>
+                        <span class="metric-drilldown-status">
+                          {metric.detailBadge}
+                        </span>
+                      </template>
+                    </span>
+                  </template>
+                </div>
+              </template>
+            </article>
+          </template>
+        </div>
+      </section>
+    </template>
+
+    <template if:false={showFlattenedMetrics}>
+      <template if:true={hasMetricSections}>
+        <section
+          class="section-grid dashboard-domain-grid"
+          data-id={metricsDataId}
+        >
+          <template for:each={decoratedMetricSections} for:item="section">
+            <article
+              key={section.key}
+              class="metric-section-control"
+              data-id={section.key}
+            >
+              <button
+                class="metric-section-toggle"
+                type="button"
+                data-section-key={section.key}
+                aria-expanded={section.isOpen}
+                onclick={toggleMetricSection}
+              >
+                <div class="section-header">
+                  <h3>{section.name}</h3>
+                  <div class="metric-section-toggle-meta">
+                    <span>{section.metricCountLabel}</span>
+                    <span class="metric-section-toggle-state">
+                      {section.toggleStateLabel}
+                    </span>
+                  </div>
+                </div>
+              </button>
+
+              <template if:true={section.isOpen}>
+                <div
+                  class="metric-section-body"
+                  data-id={section.contentDataId}
+                >
+                  <template if:true={section.description}>
+                    <p class="section-card-description">
+                      {section.description}
+                    </p>
+                  </template>
+
+                  <div class="metric-grid">
+                    <template for:each={section.metrics} for:item="metric">
+                      <article key={metric.metricKey} class={metric.cssClass}>
+                        <template if:false={hideHelpControls}>
+                          <template if:true={metric.hasHelpText}>
+                            <lightning-helptext
+                              class="metric-help"
+                              data-id={metric.helpDataId}
+                              content={metric.helpText}
+                            ></lightning-helptext>
+                          </template>
+                        </template>
+                        <template if:false={metric.isNotSelectable}>
+                          <button
+                            class="metric-button"
+                            type="button"
+                            data-metric-key={metric.metricKey}
+                            onclick={handleMetricSelect}
+                          >
+                            <span class="metric-label"
+                              >{metric.metricLabel}</span
+                            >
+                            <span class="metric-value-row">
+                              <span class="metric-value"
+                                >{metric.displayValue}</span
+                              >
+                              <lightning-icon
+                                icon-name="utility:chevronright"
+                                size="xx-small"
+                                alternative-text="Opens evidence"
+                              ></lightning-icon>
+                            </span>
+                            <template if:true={metric.showEvidenceIcon}>
+                              <lightning-icon
+                                class="metric-state-icon"
+                                icon-name={metric.evidenceIconName}
+                                size="x-small"
+                                alternative-text={metric.evidenceStateLabel}
+                                title={metric.evidenceStateTitle}
+                              ></lightning-icon>
+                            </template>
+                            <template if:true={metric.hasFooterDisplay}>
+                              <span class="metric-footer">
+                                <template if:true={metric.hasSeverityDisplay}>
+                                  <span class="metric-severity">
+                                    {metric.severityDisplay}
+                                  </span>
+                                </template>
+                                <template
+                                  if:true={metric.hasEvidenceStateBadge}
+                                >
+                                  <span
+                                    class={metric.evidenceStateClass}
+                                    data-id={metric.evidenceStateDataId}
+                                    title={metric.evidenceStateTitle}
+                                    aria-label={metric.evidenceStateTitle}
+                                  >
+                                    {metric.evidenceStateLabel}
+                                  </span>
+                                </template>
+                                <template
+                                  if:true={metric.showAggregateOnlyMessage}
+                                >
+                                  <span class="metric-drilldown-status">
+                                    {metric.aggregateOnlyMessage}
+                                  </span>
+                                </template>
+                                <template if:true={metric.showDetailBadge}>
+                                  <span class="metric-drilldown-status">
+                                    {metric.detailBadge}
+                                  </span>
+                                </template>
+                              </span>
+                            </template>
+                          </button>
+                        </template>
+                        <template if:true={metric.isNotSelectable}>
+                          <div
+                            class="metric-button metric-display"
+                            data-metric-key={metric.metricKey}
+                          >
+                            <span class="metric-label"
+                              >{metric.metricLabel}</span
+                            >
+                            <span class="metric-value-row">
+                              <span class="metric-value"
+                                >{metric.displayValue}</span
+                              >
+                            </span>
+                            <template if:true={metric.showEvidenceIcon}>
+                              <lightning-icon
+                                class="metric-state-icon"
+                                icon-name={metric.evidenceIconName}
+                                size="x-small"
+                                alternative-text={metric.evidenceStateLabel}
+                                title={metric.evidenceStateTitle}
+                              ></lightning-icon>
+                            </template>
+                            <template if:true={metric.hasFooterDisplay}>
+                              <span class="metric-footer">
+                                <template if:true={metric.hasSeverityDisplay}>
+                                  <span class="metric-severity">
+                                    {metric.severityDisplay}
+                                  </span>
+                                </template>
+                                <template
+                                  if:true={metric.hasEvidenceStateBadge}
+                                >
+                                  <span
+                                    class={metric.evidenceStateClass}
+                                    data-id={metric.evidenceStateDataId}
+                                    title={metric.evidenceStateTitle}
+                                    aria-label={metric.evidenceStateTitle}
+                                  >
+                                    {metric.evidenceStateLabel}
+                                  </span>
+                                </template>
+                                <template
+                                  if:true={metric.showAggregateOnlyMessage}
+                                >
+                                  <span class="metric-drilldown-status">
+                                    {metric.aggregateOnlyMessage}
+                                  </span>
+                                </template>
+                                <template if:true={metric.showDetailBadge}>
+                                  <span class="metric-drilldown-status">
+                                    {metric.detailBadge}
+                                  </span>
+                                </template>
+                              </span>
+                            </template>
+                          </div>
+                        </template>
+                      </article>
+                    </template>
+                  </div>
+                </div>
+              </template>
+            </article>
+          </template>
+        </section>
+      </template>
+    </template>
+  </div>
+</template>

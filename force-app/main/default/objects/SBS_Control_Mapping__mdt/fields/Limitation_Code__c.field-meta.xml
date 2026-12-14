@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Limitation_Code__c</fullName>
+    <description
+  >Optional stable enum code identifying a reviewed evidence limitation; contains no prose.</description>
+    <label>Limitation Code</label>
+    <length>40</length>
+    <required>false</required>
+    <type>Text</type>
+</CustomField>

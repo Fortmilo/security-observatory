@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Tooling_Connection_Verified_At__c</fullName>
+    <description
+  >Sticky, non-secret historical evidence that this source org reached Tooling API self-callout readiness at least once through live verification or bounded retained Available legacy evidence. It is never current authentication, callout-enablement, principal-usability or Tooling-health evidence and is never cleared automatically.</description>
+    <label>Tooling Connection Verified At</label>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <type>DateTime</type>
+</CustomField>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <deploymentStatus>Deployed</deploymentStatus>
+    <description
+  >Stores point-in-time asset snapshots for Security Observatory scan comparison. Used to detect new, removed, changed and unchanged assets across scans. No secrets, access tokens, session IDs, certificate bodies or raw sensitive payloads must be stored on this object.</description>
+    <enableActivities>false</enableActivities>
+    <enableBulkApi>true</enableBulkApi>
+    <enableFeeds>false</enableFeeds>
+    <enableHistory>true</enableHistory>
+    <enableLicensing>false</enableLicensing>
+    <enableReports>true</enableReports>
+    <enableSearch>true</enableSearch>
+    <enableSharing>true</enableSharing>
+    <label>Security Asset Snapshot</label>
+    <nameField>
+        <displayFormat>ASNAP-{000000}</displayFormat>
+        <label>Security Asset Snapshot Number</label>
+        <type>AutoNumber</type>
+    </nameField>
+    <pluralLabel>Security Asset Snapshots</pluralLabel>
+    <sharingModel>ControlledByParent</sharingModel>
+</CustomObject>

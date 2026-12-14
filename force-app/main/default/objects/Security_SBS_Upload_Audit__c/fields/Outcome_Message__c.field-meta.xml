@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Outcome_Message__c</fullName>
+    <description
+  >Stores a short sanitised admin-safe outcome summary only. Do not store raw XML, parser stack traces, raw URLs, secrets, tokens, session IDs, raw IPs, credential values, private keys or certificate bodies.</description>
+    <label>Outcome Message</label>
+    <length>4096</length>
+    <required>false</required>
+    <type>LongTextArea</type>
+    <visibleLines>4</visibleLines>
+</CustomField>

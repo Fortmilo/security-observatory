@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>FunctionalRole__c</fullName>
+    <description>User functional role expected to have access. Stored as text until the exact User functional role field API name is confirmed.</description>
+    <label>Functional Role</label>
+    <length>255</length>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <type>Text</type>
+</CustomField>

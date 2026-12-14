@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ScheduledScanLastMessage__c</fullName>
+    <description
+  >Stores only a short sanitised scheduler outcome message. Do not store secrets, tokens, session IDs, raw responses or job IDs.</description>
+    <label>Scheduled Scan Last Message</label>
+    <length>255</length>
+    <required>false</required>
+    <type>Text</type>
+</CustomField>

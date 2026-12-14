@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Default_Record_Only</fullName>
+    <active>true</active>
+    <description
+  >Prevents arbitrary runtime configuration record names.</description>
+    <errorConditionFormula>Name &lt;&gt; "Default"</errorConditionFormula>
+    <errorMessage
+  >Only the Default Security Observatory configuration record is supported.</errorMessage>
+</ValidationRule>

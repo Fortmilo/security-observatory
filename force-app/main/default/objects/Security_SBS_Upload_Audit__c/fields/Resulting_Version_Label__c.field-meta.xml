@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Resulting_Version_Label__c</fullName>
+    <description>Stores the sanitised SBS version label only.</description>
+    <label>Resulting Version Label</label>
+    <length>255</length>
+    <required>false</required>
+    <type>Text</type>
+</CustomField>

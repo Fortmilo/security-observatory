@@ -1,0 +1,32 @@
+{
+  "packageDirectories": [
+    {
+      "versionName": "Version 1.0",
+      "versionNumber": "1.1.0.NEXT",
+      "ancestorVersion": "HIGHEST",
+      "path": "force-app",
+      "default": true,
+      "definitionFile": "config/project-scratch-def.json",
+      "package": "Security Observatory",
+      "versionDescription": "",
+      "unpackagedMetadata": {
+        "path": "unpackaged/test-support"
+      }
+    },
+    {
+      "path": "unpackaged/self-callout",
+      "default": false
+    },
+    {
+      "path": "unpackaged/test-support",
+      "default": false
+    }
+  ],
+  "name": "sf-security-observatory",
+  "namespace": "fortmilo",
+  "sfdcLoginUrl": "https://login.salesforce.com",
+  "sourceApiVersion": "67.0",
+  "packageAliases": {
+    "Security Observatory": "0Hod30000000Fn3CAE"
+  }
+}

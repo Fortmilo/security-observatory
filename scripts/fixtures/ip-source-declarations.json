@@ -1,0 +1,386 @@
+[
+  {
+    "path": "force-app/main/default/classes/SecurityIpTestInputs.cls",
+    "sourceLine": 24,
+    "sha256": "d1633be13abdc15ef36b33104db062ea066b887ba357eb1068d61460dbe5c135",
+    "reason": "Reviewed shared corpus declaration; generic runtime and detector must still process its IP-shaped substrings."
+  },
+  {
+    "path": "scripts/fixtures/ip-behaviour-matrix.json",
+    "sourceLine": 322,
+    "sha256": "8da3d595a621cc5e991181b7ead43e31e6d82f2473ac23394345cbc1e09de6f2",
+    "reason": "Reviewed shared corpus declaration; generic runtime and detector must still process its IP-shaped substrings."
+  },
+  {
+    "path": "scripts/fixtures/ip-behaviour-matrix.json",
+    "sourceLine": 323,
+    "sha256": "e57677add4668d73327baf18185468a38b5a092f1337bd722c6efdea4196bd84",
+    "reason": "Reviewed shared corpus declaration; generic runtime and detector must still process its IP-shaped substrings."
+  },
+  {
+    "path": "scripts/fixtures/ip-behaviour-matrix.json",
+    "sourceLine": 324,
+    "sha256": "f58ad38bf894702d56b98c6f8811762f7f7a75792160a6c32fb07e2058a6b9bf",
+    "reason": "Reviewed shared corpus declaration; generic runtime and detector must still process its IP-shaped substrings."
+  },
+  {
+    "path": "scripts/fixtures/ip-behaviour-matrix.json",
+    "sourceLine": 325,
+    "sha256": "119c8eedc8e351eba07a43c75bb26416ce0a231e90c7df9470d68fae98902c2e",
+    "reason": "Reviewed shared corpus declaration; generic runtime and detector must still process its IP-shaped substrings."
+  },
+  {
+    "path": "scripts/fixtures/ip-behaviour-matrix.json",
+    "sourceLine": 326,
+    "sha256": "2ead5ce4964c31799ebf7598ba16b501949b2c73849dba37bb032ef548054fc5",
+    "reason": "Reviewed shared corpus declaration; generic runtime and detector must still process its IP-shaped substrings."
+  },
+  {
+    "path": "scripts/fixtures/ip-behaviour-matrix.json",
+    "sourceLine": 327,
+    "sha256": "b45352c03357c2457e2bc4871acee675e34c14f9b095cab5f098f1977ad29efc",
+    "reason": "Reviewed shared corpus declaration; generic runtime and detector must still process its IP-shaped substrings."
+  },
+  {
+    "path": "scripts/fixtures/ip-behaviour-matrix.json",
+    "sourceLine": 328,
+    "sha256": "e9179a276215965273ed815a474da6114d60b970d2d713ef89c9e8d4423238b4",
+    "reason": "Reviewed shared corpus declaration; generic runtime and detector must still process its IP-shaped substrings."
+  },
+  {
+    "path": "scripts/fixtures/ip-behaviour-matrix.json",
+    "sourceLine": 329,
+    "sha256": "ac84e1b0ca938d455acb7579cfbf390d354db990e0eedf9ff3b59ff1381c8a64",
+    "reason": "Reviewed shared corpus declaration; generic runtime and detector must still process its IP-shaped substrings."
+  },
+  {
+    "path": "scripts/fixtures/ip-behaviour-matrix.json",
+    "sourceLine": 330,
+    "sha256": "2bab15ceace64b01abe69a0ba52f19a4a2efc623848cb870d3df5ce669377a0b",
+    "reason": "Reviewed shared corpus declaration; generic runtime and detector must still process its IP-shaped substrings."
+  },
+  {
+    "path": "scripts/fixtures/ip-behaviour-matrix.json",
+    "sourceLine": 331,
+    "sha256": "a4a56dd0680c2a169f4ed65d13ff09f88273643516e44765e4280260714a30e0",
+    "reason": "Reviewed shared corpus declaration; generic runtime and detector must still process its IP-shaped substrings."
+  },
+  {
+    "path": "scripts/fixtures/ip-behaviour-matrix.json",
+    "sourceLine": 332,
+    "sha256": "51fdac83568efccf0c95d9ece29540f5c2d0bffa8fce03e285db7bd0c532100f",
+    "reason": "Reviewed shared corpus declaration; generic runtime and detector must still process its IP-shaped substrings."
+  },
+  {
+    "path": "scripts/fixtures/ip-behaviour-matrix.json",
+    "sourceLine": 333,
+    "sha256": "f7fd39452f8ee4e22ce42e193fbf52824d05ed804703bf85073897ab455500b0",
+    "reason": "Reviewed shared corpus declaration; generic runtime and detector must still process its IP-shaped substrings."
+  },
+  {
+    "path": "scripts/fixtures/ip-behaviour-matrix.json",
+    "sourceLine": 334,
+    "sha256": "2e6f14c5d987b7d99eb33230e30a58d557ea8b87184d852bc0f88d15d0346032",
+    "reason": "Reviewed shared corpus declaration; generic runtime and detector must still process its IP-shaped substrings."
+  },
+  {
+    "path": "scripts/fixtures/ip-behaviour-matrix.json",
+    "sourceLine": 339,
+    "sha256": "7575e70ac5ccf955fe0bbc0470f74a8d7a2e299f7abae5c83df8228c3605edf4",
+    "reason": "Reviewed shared corpus declaration; generic runtime and detector must still process its IP-shaped substrings."
+  },
+  {
+    "path": "scripts/fixtures/ip-behaviour-matrix.json",
+    "sourceLine": 340,
+    "sha256": "b4e3b4424916bc8ca4c130c2d3271d28606520b05dc03bce4c5b67d86c562158",
+    "reason": "Reviewed shared corpus declaration; generic runtime and detector must still process its IP-shaped substrings."
+  },
+  {
+    "path": "scripts/fixtures/ip-behaviour-matrix.json",
+    "sourceLine": 341,
+    "sha256": "302681c3b6a2040f0807b614a59834b6c764c49bc0248af038336faec06823c8",
+    "reason": "Reviewed shared corpus declaration; generic runtime and detector must still process its IP-shaped substrings."
+  },
+  {
+    "path": "scripts/fixtures/ip-behaviour-matrix.json",
+    "sourceLine": 352,
+    "sha256": "4321ad3c67a0f3ce6c3b278855363ce4000e4b2ece8b1cd6a2ceafd84363b6c6",
+    "reason": "Reviewed shared corpus declaration; generic runtime and detector must still process its IP-shaped substrings."
+  },
+  {
+    "path": "scripts/fixtures/ip-behaviour-matrix.json",
+    "sourceLine": 353,
+    "sha256": "9dc1fa100b9815612a43936f9a27409a06feabe09fe2b97d0f377b6efb65895c",
+    "reason": "Reviewed shared corpus declaration; generic runtime and detector must still process its IP-shaped substrings."
+  },
+  {
+    "path": "scripts/tests/ip-sensitive-data.test.mjs",
+    "sourceLine": 232,
+    "sha256": "e663cd937e11d48a8a9eb0b667c308e2db9a80fb7690f51298f0969ad3d4b412",
+    "reason": "Exact existing SBS test identity or language-syntax probe; no production source-text exemption."
+  },
+  {
+    "path": "force-app/main/default/classes/SecurityObservatoryDashboardReadTest.cls",
+    "sourceLine": 1303,
+    "sha256": "c14452b2a51145eaaa7b3567c5a9496755a822b907f17d393baedea9e921ac00",
+    "reason": "Exact existing SBS test identity or language-syntax probe; no production source-text exemption."
+  },
+  {
+    "path": "force-app/main/default/classes/SecurityObservatoryDashboardReadTest.cls",
+    "sourceLine": 1428,
+    "sha256": "8c07331481b52cf50f0d7af30b433cba629545faa62872dcea629044a1460a44",
+    "reason": "Exact existing SBS test identity or language-syntax probe; no production source-text exemption."
+  },
+  {
+    "path": "force-app/main/default/classes/SecurityObservatoryDashboardReadTest.cls",
+    "sourceLine": 2299,
+    "sha256": "397242486a2805956ea39cd15be693d4f586716d51c6efa1e479de1d268fc821",
+    "reason": "Exact existing SBS test identity or language-syntax probe; no production source-text exemption."
+  },
+  {
+    "path": "force-app/main/default/classes/SecurityObservatoryDashboardReadTest.cls",
+    "sourceLine": 2380,
+    "sha256": "ece6d372784f71b74d9f226569dcc37c5694766921ae4173123abe71ad1c98a2",
+    "reason": "Exact existing SBS test identity or language-syntax probe; no production source-text exemption."
+  },
+  {
+    "path": "force-app/main/default/classes/SecurityObservatoryDashboardReadTest.cls",
+    "sourceLine": 2479,
+    "sha256": "dd021f3d6c6c1b640e8fa893420c4a7674793bcd856db873eb9adfa75dc25b7f",
+    "reason": "Exact existing SBS test identity or language-syntax probe; no production source-text exemption."
+  },
+  {
+    "path": "force-app/main/default/classes/SecurityObservatoryDashboardReadTest.cls",
+    "sourceLine": 2581,
+    "sha256": "28c0099df2531d18a206a93768c636777d1cc9fac04e203d9549f7d3ebac6750",
+    "reason": "Exact existing SBS test identity or language-syntax probe; no production source-text exemption."
+  },
+  {
+    "path": "force-app/main/default/classes/SecuritySbsOutcomeWriterServiceTest.cls",
+    "sourceLine": 283,
+    "sha256": "94701233cfbc337f0ae321a5066b2ed8854b07bc486547ddd2a4e2d40004c537",
+    "reason": "Exact existing SBS test identity or language-syntax probe; no production source-text exemption."
+  },
+  {
+    "path": "force-app/main/default/classes/SecuritySbsOutcomeWriterServiceTest.cls",
+    "sourceLine": 439,
+    "sha256": "a31789d978e94a16eff333b403d07d9080cbe53ca0392f104681076df8e0c95f",
+    "reason": "Exact existing SBS test identity or language-syntax probe; no production source-text exemption."
+  },
+  {
+    "path": "force-app/main/default/classes/SecuritySbsOutcomeWriterServiceTest.cls",
+    "sourceLine": 1194,
+    "sha256": "85dd8d59f83ddf50a1599763c6a9a8cf1156ed222c6d4d098ee8271c3d88e5fb",
+    "reason": "Exact existing SBS test identity or language-syntax probe; no production source-text exemption."
+  },
+  {
+    "path": "force-app/main/default/classes/SecuritySbsOutcomeWriterServiceTest.cls",
+    "sourceLine": 1258,
+    "sha256": "dd17ace3e314ce3f55de02308a93412eba1f1f19979177c78999fec18cf97970",
+    "reason": "Exact existing SBS test identity or language-syntax probe; no production source-text exemption."
+  },
+  {
+    "path": "force-app/main/default/classes/SecuritySbsOutcomeWriterServiceTest.cls",
+    "sourceLine": 1267,
+    "sha256": "a22a9d5117dad37fe5791d3cf194e037bda6ae9116e30e87c3f98f28825ef4d2",
+    "reason": "Exact existing SBS test identity or language-syntax probe; no production source-text exemption."
+  },
+  {
+    "path": "force-app/main/default/classes/SecuritySbsOutcomeWriterServiceTest.cls",
+    "sourceLine": 1276,
+    "sha256": "0e40c25621e60f5c988a70d8ee8c6817d1868cb76505a15b3d15ab004da675c9",
+    "reason": "Exact existing SBS test identity or language-syntax probe; no production source-text exemption."
+  },
+  {
+    "path": "force-app/main/default/classes/SecuritySbsOutcomeWriterServiceTest.cls",
+    "sourceLine": 1285,
+    "sha256": "054b57f51f637f6cbfa46f4a81482d156d5818c96a12ac6acb54429b5e0335ab",
+    "reason": "Exact existing SBS test identity or language-syntax probe; no production source-text exemption."
+  },
+  {
+    "path": "force-app/main/default/classes/SecuritySbsOutcomeWriterServiceTest.cls",
+    "sourceLine": 1294,
+    "sha256": "7265c39a66f8e0dce4ce869222af0c24ceff0e77e37af3cd70744a02152a8c85",
+    "reason": "Exact existing SBS test identity or language-syntax probe; no production source-text exemption."
+  },
+  {
+    "path": "force-app/main/default/classes/SecuritySbsOutcomeWriterServiceTest.cls",
+    "sourceLine": 1303,
+    "sha256": "dacc2a883b9aba37ec33429a73cfa68af242ad1a225d2e1acb039c5f2c5c4ae4",
+    "reason": "Exact existing SBS test identity or language-syntax probe; no production source-text exemption."
+  },
+  {
+    "path": "force-app/main/default/classes/SecuritySbsOutcomeWriterServiceTest.cls",
+    "sourceLine": 1427,
+    "sha256": "78173d2ea4a0111e0af1473cc7442e6071c4b1d14d2244aee5ea5fe80fff1436",
+    "reason": "Exact existing SBS test identity or language-syntax probe; no production source-text exemption."
+  },
+  {
+    "path": "force-app/main/default/classes/SecuritySbsOutcomeWriterServiceTest.cls",
+    "sourceLine": 1437,
+    "sha256": "ac2e1ab5e67fb973ec6a891c75ccfd60461dbfa3be40d89f68d699aca44b1499",
+    "reason": "Exact existing SBS test identity or language-syntax probe; no production source-text exemption."
+  },
+  {
+    "path": "force-app/main/default/classes/SecuritySbsOutcomeWriterServiceTest.cls",
+    "sourceLine": 1651,
+    "sha256": "6fbd9d4e5fc864bde9ccf46474e9e3f64ca444058809c6ac5242edc98be14001",
+    "reason": "Exact existing SBS test identity or language-syntax probe; no production source-text exemption."
+  },
+  {
+    "path": "force-app/main/default/classes/SecuritySbsOutcomeWriterServiceTest.cls",
+    "sourceLine": 1871,
+    "sha256": "701c4d262daf2097385a1eba446029ea740a19b18b165ea1ae464ce30ca087b1",
+    "reason": "Exact existing SBS test identity or language-syntax probe; no production source-text exemption."
+  },
+  {
+    "path": "force-app/main/default/classes/SecuritySbsOutcomeWriterServiceTest.cls",
+    "sourceLine": 1922,
+    "sha256": "4eb196e33855833b6e2af9640d2689ef1c2becc64066cb6a295de9e2e0602b69",
+    "reason": "Exact existing SBS test identity or language-syntax probe; no production source-text exemption."
+  },
+  {
+    "path": "force-app/main/default/classes/SecuritySbsOutcomeWriterServiceTest.cls",
+    "sourceLine": 2062,
+    "sha256": "bbac060852a318393886b0b3a3487edf6db8f3280a282857f4b54654b2c97282",
+    "reason": "Exact existing SBS test identity or language-syntax probe; no production source-text exemption."
+  },
+  {
+    "path": "force-app/main/default/classes/SecuritySbsOutcomeWriterServiceTest.cls",
+    "sourceLine": 2187,
+    "sha256": "8d76f88654f3376bb41081f6bfa30e04c20d50c53dc2a7c6da4dab8a7a878a00",
+    "reason": "Exact existing SBS test identity or language-syntax probe; no production source-text exemption."
+  },
+  {
+    "path": "force-app/main/default/classes/SecuritySbsOutcomeWriterServiceTest.cls",
+    "sourceLine": 2400,
+    "sha256": "51e607310add45e192d6fd48a08e08139dd61fccb869cbb5c38de5c87bc62d98",
+    "reason": "Exact existing SBS test identity or language-syntax probe; no production source-text exemption."
+  },
+  {
+    "path": "force-app/main/default/classes/SecuritySbsStampedResolverServiceTest.cls",
+    "sourceLine": 17,
+    "sha256": "93bb236cd1e032735ec8826bf6f7f99769d3e27f7b5339323a77bee183c884d2",
+    "reason": "Exact existing SBS test identity or language-syntax probe; no production source-text exemption."
+  },
+  {
+    "path": "force-app/main/default/classes/SecuritySbsStampedResolverServiceTest.cls",
+    "sourceLine": 100,
+    "sha256": "9ca16fbd3090fd7605d2a0d205a97a0f975636bb61fae559796d83131a2772d3",
+    "reason": "Exact existing SBS test identity or language-syntax probe; no production source-text exemption."
+  },
+  {
+    "path": "force-app/main/default/classes/SecuritySbsStampedResolverServiceTest.cls",
+    "sourceLine": 110,
+    "sha256": "41d19d2b5a3339f446319b4b308f593369d81def2ec7b7e0902940faf13bb354",
+    "reason": "Exact existing SBS test identity or language-syntax probe; no production source-text exemption."
+  },
+  {
+    "path": "force-app/main/default/classes/SecuritySbsStampedResolverServiceTest.cls",
+    "sourceLine": 536,
+    "sha256": "9c232649a87e99b03e318d73953cbf4d3196611276e123f3d30fd07cf0dfa117",
+    "reason": "Exact existing SBS test identity or language-syntax probe; no production source-text exemption."
+  },
+  {
+    "path": "force-app/main/default/classes/SecuritySbsStampedResolverServiceTest.cls",
+    "sourceLine": 686,
+    "sha256": "11db6362f9152fdf16c89892a446be410157c5abcd8e4dcab91c05f9406ffcee",
+    "reason": "Exact existing SBS test identity or language-syntax probe; no production source-text exemption."
+  },
+  {
+    "path": "force-app/main/default/classes/SecuritySbsStampedResolverServiceTest.cls",
+    "sourceLine": 777,
+    "sha256": "f9b4f52da12d723d4a54e6324ef98e1cfd20a45752b7959f7aa70d82279418b7",
+    "reason": "Exact existing SBS test identity or language-syntax probe; no production source-text exemption."
+  },
+  {
+    "path": "force-app/main/default/classes/SecuritySbsStampedResolverServiceTest.cls",
+    "sourceLine": 908,
+    "sha256": "d4a36a95cfb3652c3d0db2bd9ccc218e5350c4ade9dfe1e7c63efa36f3b905de",
+    "reason": "Exact existing SBS test identity or language-syntax probe; no production source-text exemption."
+  },
+  {
+    "path": "force-app/main/default/classes/SecuritySbsUploadControllerTest.cls",
+    "sourceLine": 465,
+    "sha256": "0ff8f7b19a058429efc1286ac7dec043f75b2126329713715c080465593d48d2",
+    "reason": "Exact existing SBS test identity or language-syntax probe; no production source-text exemption."
+  },
+  {
+    "path": "force-app/main/default/lwc/securityObservatoryDashboard/__tests__/socDashboardExportUtils.test.js",
+    "sourceLine": 240,
+    "sha256": "5c509e5e4b02c21b7831ea2e09ebfd7cc662e284bb398587677fb0ed2cec960a",
+    "reason": "Exact existing SBS test identity or language-syntax probe; no production source-text exemption."
+  },
+  {
+    "path": "scripts/deploy-security-observatory-sandbox.ps1",
+    "sourceLine": 86,
+    "sha256": "bf50f0901f88b5cfb1690c8f21a3e9420d102106a83c81cc6b7e1b6f2767f428",
+    "reason": "Exact reviewed PowerShell member syntax or existing diagnostic fixture declaration; source syntax only."
+  },
+  {
+    "path": "scripts/deploy-security-observatory-sandbox.ps1",
+    "sourceLine": 246,
+    "sha256": "e701c0a464613b4e1d25b47e08e3a29c413421e0dc4c7176330ae6e94a3e7c47",
+    "reason": "Exact reviewed PowerShell member syntax or existing diagnostic fixture declaration; source syntax only."
+  },
+  {
+    "path": "scripts/deploy-security-observatory-sandbox.ps1",
+    "sourceLine": 384,
+    "sha256": "1704c875628066180c2de96cb21872950921f31d0c61da7575de63a5e31e93d6",
+    "reason": "Exact reviewed PowerShell member syntax or existing diagnostic fixture declaration; source syntax only."
+  },
+  {
+    "path": "scripts/deploy-security-observatory-sandbox.ps1",
+    "sourceLine": 391,
+    "sha256": "8cc8beea28a50940855bf7cd31cdb0bfca8ff8a9f056a3503b58415e985a30c9",
+    "reason": "Exact reviewed PowerShell member syntax or existing diagnostic fixture declaration; source syntax only."
+  },
+  {
+    "path": "scripts/deploy-security-observatory-sandbox.ps1",
+    "sourceLine": 407,
+    "sha256": "d4a5e0f40e84d64505b101e307e37752370ea127e6f9b7f0db00e144f47b858c",
+    "reason": "Exact reviewed PowerShell member syntax or existing diagnostic fixture declaration; source syntax only."
+  },
+  {
+    "path": "scripts/deploy-security-observatory-sandbox.ps1",
+    "sourceLine": 408,
+    "sha256": "7e35042d4c41421347142e8de5296a162f8c3ad02729a825b8acbae8ce39eeee",
+    "reason": "Exact reviewed PowerShell member syntax or existing diagnostic fixture declaration; source syntax only."
+  },
+  {
+    "path": "scripts/deploy-security-observatory-sandbox.ps1",
+    "sourceLine": 409,
+    "sha256": "f8b4982cc4884d53021083989836ec42e887a02cdce6b63d28fa69dd3a2315c2",
+    "reason": "Exact reviewed PowerShell member syntax or existing diagnostic fixture declaration; source syntax only."
+  },
+  {
+    "path": "scripts/deploy-security-observatory-sandbox.ps1",
+    "sourceLine": 415,
+    "sha256": "f06318fda466476d0377108cd187a6f65d32eea6db102790c8a7dc177e4ddc32",
+    "reason": "Exact reviewed PowerShell member syntax or existing diagnostic fixture declaration; source syntax only."
+  },
+  {
+    "path": "scripts/deploy-security-observatory-sandbox.ps1",
+    "sourceLine": 679,
+    "sha256": "e2e0b355c1853b1eeace2e2bb780be03f92a4147bfc48cb3091754c994940928",
+    "reason": "Exact reviewed PowerShell member syntax or existing diagnostic fixture declaration; source syntax only."
+  },
+  {
+    "path": "scripts/deploy-security-observatory-sandbox.ps1",
+    "sourceLine": 680,
+    "sha256": "db5c53936afa1dab929d0238904d10717f134ce57a96295dbd82d30a5b20b55c",
+    "reason": "Exact reviewed PowerShell member syntax or existing diagnostic fixture declaration; source syntax only."
+  },
+  {
+    "path": "scripts/deploy-security-observatory-sandbox.ps1",
+    "sourceLine": 681,
+    "sha256": "7083c0d056193608c07c5d0337a6df76b8846f70b08a06325c85eed99ef965be",
+    "reason": "Exact reviewed PowerShell member syntax or existing diagnostic fixture declaration; source syntax only."
+  },
+  {
+    "path": "force-app/main/default/lwc/securityObservatoryDashboard/securityObservatoryDashboard.css",
+    "sourceLine": 2004,
+    "sha256": "d13929cee1db99876e261044784d0ec232f0de72aeabcca8160a2bb349507010",
+    "reason": "Reviewed TARGET CSS attribute selector plus before pseudo-element; exact static language syntax, not IP input or runtime text."
+  }
+]

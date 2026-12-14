@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Tooling_Connection_Attention_At__c</fullName>
+    <description
+  >Non-secret durable signal that a live Tooling verification failed after this source org had previously reached readiness. A successful later live verification clears this field without clearing the historical readiness marker.</description>
+    <label>Tooling Connection Attention At</label>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <type>DateTime</type>
+</CustomField>

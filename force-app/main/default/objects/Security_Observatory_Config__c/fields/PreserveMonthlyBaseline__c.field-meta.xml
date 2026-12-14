@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>PreserveMonthlyBaseline__c</fullName>
+    <defaultValue>true</defaultValue>
+    <description
+  >Preserves the existing monthly retention baseline when the retention service runs.</description>
+    <label>Preserve Monthly Baseline</label>
+    <type>Checkbox</type>
+</CustomField>

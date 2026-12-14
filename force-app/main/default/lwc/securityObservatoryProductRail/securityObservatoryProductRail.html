@@ -1,0 +1,92 @@
+<template>
+  <section class={railClass} data-id="product-rail" aria-label="Product rail">
+    <div class="product-rail-header">
+      <div class="product-rail-brand">
+        <span class="product-rail-brand-mark" aria-hidden="true">SO</span>
+        <span class="product-rail-brand-text">Security Observatory</span>
+      </div>
+
+      <button
+        class="product-rail-collapse"
+        data-id="product-rail-collapse-toggle"
+        type="button"
+        aria-expanded={ariaExpanded}
+        aria-label={collapseToggleLabel}
+        title={collapseToggleLabel}
+        onclick={handleCollapseToggle}
+      >
+        <lightning-icon
+          icon-name={collapseToggleIconName}
+          alternative-text=""
+          size="x-small"
+        ></lightning-icon>
+      </button>
+    </div>
+
+    <nav
+      class="product-rail-items"
+      data-id="product-rail-items"
+      aria-label="Security Observatory product rail"
+    >
+      <template for:each={items} for:item="item">
+        <template if:true={item.isExternal}>
+          <a
+            key={item.key}
+            class={item.buttonClass}
+            data-id={item.dataId}
+            href={item.url}
+            target={item.target}
+            rel={item.rel}
+            title={item.title}
+          >
+            <lightning-icon
+              class="product-rail-item-icon"
+              icon-name={item.iconName}
+              alternative-text=""
+              size="x-small"
+            ></lightning-icon>
+            <span class="product-rail-item-copy">
+              <span class="product-rail-item-label">{item.label}</span>
+              <span
+                class="product-rail-item-helper"
+                data-id={item.helperDataId}
+              >
+                {item.helperText}
+              </span>
+            </span>
+          </a>
+        </template>
+
+        <template if:false={item.isExternal}>
+          <button
+            key={item.key}
+            class={item.buttonClass}
+            data-id={item.dataId}
+            data-item-key={item.key}
+            type="button"
+            disabled={item.disabled}
+            aria-current={item.ariaCurrent}
+            title={item.title}
+            onclick={handleItemSelect}
+          >
+            <lightning-icon
+              class="product-rail-item-icon"
+              icon-name={item.iconName}
+              alternative-text=""
+              size="x-small"
+            ></lightning-icon>
+            <span class="product-rail-item-copy">
+              <span class="product-rail-item-label">{item.label}</span>
+              <span
+                class="product-rail-item-helper"
+                data-id={item.helperDataId}
+              >
+                {item.helperText}
+              </span>
+            </span>
+          </button>
+        </template>
+      </template>
+    </nav>
+  </section>
+</template>

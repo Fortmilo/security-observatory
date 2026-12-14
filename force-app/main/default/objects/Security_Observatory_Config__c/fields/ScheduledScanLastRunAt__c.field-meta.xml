@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ScheduledScanLastRunAt__c</fullName>
+    <description
+  >Stores when the scheduled scan wrapper last attempted to queue the existing read-only scan path.</description>
+    <label>Scheduled Scan Last Run At</label>
+    <required>false</required>
+    <type>DateTime</type>
+</CustomField>

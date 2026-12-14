@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomPermission xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description
+  >Allows an approved Security Observatory admin to upload SBS XML metadata and run related registry lifecycle actions.</description>
+    <label>Security Observatory SBS Metadata Upload</label>
+</CustomPermission>

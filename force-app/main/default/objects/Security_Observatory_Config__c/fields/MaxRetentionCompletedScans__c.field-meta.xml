@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>MaxRetentionCompletedScans__c</fullName>
+    <description
+  >Compatibility and UI ceiling only. The authoritative value is 10; this field is not a second retention policy.</description>
+    <label>Max Retention Completed Scans</label>
+    <precision>2</precision>
+    <required>true</required>
+    <scale>0</scale>
+    <type>Number</type>
+</CustomField>

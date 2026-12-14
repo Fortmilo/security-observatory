@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <deploymentStatus>Deployed</deploymentStatus>
+    <description
+  >Durable governance log for Security Benchmark for Salesforce XML upload attempts. This object is not scan evidence. No raw XML, parser stack traces, raw URLs, secrets, tokens, session IDs, raw IPs, credentials, private keys or certificate bodies must be stored on this object.</description>
+    <enableActivities>false</enableActivities>
+    <enableBulkApi>true</enableBulkApi>
+    <enableFeeds>false</enableFeeds>
+    <enableHistory>false</enableHistory>
+    <enableLicensing>false</enableLicensing>
+    <enableReports>false</enableReports>
+    <enableSearch>false</enableSearch>
+    <enableSharing>true</enableSharing>
+    <label>Security SBS Upload Audit</label>
+    <nameField>
+        <displayFormat>SBS-UPLOAD-{000000}</displayFormat>
+        <label>Security SBS Upload Audit Number</label>
+        <type>AutoNumber</type>
+    </nameField>
+    <pluralLabel>Security SBS Upload Audits</pluralLabel>
+    <sharingModel>Private</sharingModel>
+</CustomObject>

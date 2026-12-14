@@ -1,0 +1,108 @@
+<template>
+  <section
+    class="integration-surface-tab"
+    data-id="integration-surface-tab-content"
+    aria-label="External Connections evidence"
+  >
+    <div
+      class="phase-one-anchor"
+      data-id="integration-surface-tab-anchor"
+      aria-hidden="true"
+    ></div>
+
+    <header class="integration-surface-header">
+      <h2>External Connections</h2>
+      <div
+        class="integration-surface-scope"
+        data-id="integration-surface-intro"
+      >
+        <p>
+          Selected-scan evidence for external connections, plus the current
+          retained Connected App and OAuth inventory. Tokens, secrets and
+          session identifiers are never shown.
+        </p>
+      </div>
+    </header>
+
+    <div
+      class="evidence-legend"
+      data-id="integration-evidence-legend"
+      aria-label="Evidence key"
+    >
+      <span><strong aria-hidden="true">&#8250;</strong> Opens evidence</span>
+      <span><strong aria-hidden="true">&#9888;</strong> Limited</span>
+      <span><strong aria-hidden="true">&#8856;</strong> Unavailable</span>
+      <span><strong aria-hidden="true">&ndash;</strong> Not assessed</span>
+    </div>
+
+    <div
+      class="integration-surface-section-list"
+      data-id="integration-surface-section-list"
+    >
+      <c-security-observatory-integration-metric-group
+        data-id="integration-section-connected-apps-oauth"
+        section-key="connectedAppsOAuth"
+        section-label={connectedAppsOauthSectionLabel}
+        count-label={connectedAppsOauthCountLabel}
+        content-data-id="connected-apps-oauth-content"
+        metrics-data-id="connected-apps-oauth-metrics"
+        empty-state-message={connectedAppsOauthEmptyStateMessage}
+        description="Where retained, shows selected-scan application and OAuth metrics, OAuth Usage rows and current application inventory."
+        metric-sections={connectedAppsOauthMetricSections}
+        show-connected-app-inventory
+        connected-app-inventory-rows={connectedAppInventoryRows}
+        connected-app-inventory-columns={connectedAppInventoryColumns}
+        connected-app-inventory-count={connectedAppInventoryCountValue}
+        application-has-more={applicationHasMore}
+        application-page-loading={applicationPageLoading}
+        observed-connected-app-metadata-count={observedConnectedAppMetadataCount}
+        current-inventory-timestamp={currentInventoryTimestamp}
+        connected-app-inventory-help-text={connectedAppInventoryHelpText}
+        connected-app-inventory-empty-state-message={connectedAppInventoryResolvedEmptyStateMessage}
+        show-asset-usage
+        asset-usages={assetUsages}
+        usage-columns={usageColumns}
+        usage-count={usageCount}
+        oauth-authorization-observed-count={oauthAuthorizationObservedCount}
+        oauth-usage-retained-count={oauthUsageRetainedCount}
+        effective-evidence-level={effectiveEvidenceLevel}
+        has-legacy-oauth-usage-summary-rows={hasLegacyOauthUsageSummaryRows}
+        oauth-usage-has-more={oauthUsageHasMore}
+        oauth-usage-page-loading={oauthUsagePageLoading}
+        onapplicationloadmore={handleApplicationLoadMore}
+        onoauthusageloadmore={handleOauthUsageLoadMore}
+        asset-usage-empty-state-message={connectedAppsOauthAssetUsageEmptyStateMessage}
+        export-in-progress={connectedAppsOauthExportInProgress}
+        onmetricselect={handleMetricSelect}
+        ontablecsvexport={handleTableCsvExport}
+        onconnectedappinventoryrowaction={handleConnectedAppInventoryRowAction}
+      ></c-security-observatory-integration-metric-group>
+
+      <c-security-observatory-integration-metric-group
+        data-id="integration-section-credentials-endpoints"
+        section-key="credentialsEndpoints"
+        section-label={credentialsEndpointsSectionLabel}
+        count-label={credentialsEndpointsCountLabel}
+        content-data-id="credentials-endpoints-content"
+        metrics-data-id="credentials-endpoints-metrics"
+        empty-state-message={credentialsEndpointsEmptyStateMessage}
+        description="Where retained, shows selected-scan Named Credential, External Credential, endpoint and certificate evidence."
+        metric-sections={credentialsEndpointsMetricSections}
+        onmetricselect={handleMetricSelect}
+      ></c-security-observatory-integration-metric-group>
+
+      <c-security-observatory-integration-metric-group
+        data-id="integration-section-sites-external-access"
+        section-key="sitesExternalAccess"
+        section-label={sitesExternalAccessSectionLabel}
+        count-label={sitesExternalAccessCountLabel}
+        content-data-id="sites-external-access-content"
+        metrics-data-id="sites-external-access-metrics"
+        empty-state-message={sitesExternalAccessEmptyStateMessage}
+        description="Where retained, shows selected-scan Sites, Experience Cloud and public-access evidence."
+        metric-sections={sitesExternalAccessMetricSections}
+        onmetricselect={handleMetricSelect}
+      ></c-security-observatory-integration-metric-group>
+    </div>
+  </section>
+</template>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Raw_Organization_Type__c</fullName>
+    <description
+  >Bounded descriptive Organization.OrganizationType context captured when the local source org is registered or reconciled. This value is not a storage-capacity proxy.</description>
+    <label>Raw Organization Type</label>
+    <length>255</length>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <type>Text</type>
+</CustomField>

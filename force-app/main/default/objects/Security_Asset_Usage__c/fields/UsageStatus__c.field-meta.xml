@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>UsageStatus__c</fullName>
+    <label>Usage Status</label>
+    <required>false</required>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value><fullName>Active</fullName><default>false</default><label
+        >Active</label></value>
+            <value><fullName>Inactive</fullName><default>false</default><label
+        >Inactive</label></value>
+            <value><fullName>Stale</fullName><default>false</default><label
+        >Stale</label></value>
+            <value><fullName>Removed</fullName><default>false</default><label
+        >Removed</label></value>
+            <value><fullName>Unknown</fullName><default>false</default><label
+        >Unknown</label></value>
+            <value><fullName>Used in last 90 days</fullName><default
+        >false</default><label>Used in last 90 days</label></value>
+            <value><fullName>Not used in 90+ days</fullName><default
+        >false</default><label>Not used in 90+ days</label></value>
+            <value><fullName>No recorded use</fullName><default
+        >false</default><label>No recorded use</label></value>
+            <value><fullName>No recorded use (90+ days old)</fullName><default
+        >false</default><label>No recorded use (90+ days old)</label></value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

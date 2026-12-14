@@ -1,0 +1,175 @@
+<template>
+  <section
+    role="dialog"
+    tabindex="-1"
+    aria-modal="true"
+    aria-labelledby="source-detail-heading"
+    class="slds-modal slds-fade-in-open"
+  >
+    <div class="slds-modal__container source-detail-modal">
+      <header class="slds-modal__header">
+        <button
+          class="slds-button slds-button_icon slds-modal__close"
+          title="Close"
+          type="button"
+          onclick={handleClose}
+        >
+          <lightning-icon
+            icon-name="utility:close"
+            alternative-text="Close"
+            size="small"
+          ></lightning-icon>
+        </button>
+        <h2 id="source-detail-heading" class="slds-modal__title slds-hyphenate">
+          {sourceName}
+        </h2>
+      </header>
+
+      <div class="slds-modal__content source-detail-body">
+        <section class="source-detail-explainability">
+          <div class="metric-heading-with-help">
+            <h3>Source traceability help</h3>
+            <lightning-helptext
+              data-id="source-detail-help"
+              content={helpText}
+            ></lightning-helptext>
+          </div>
+        </section>
+
+        <template if:true={showProvenanceWarning}>
+          <p
+            class="source-detail-provenance-warning"
+            data-id="source-detail-provenance-warning"
+          >
+            {provenanceWarning}
+          </p>
+        </template>
+
+        <dl class="source-detail-summary">
+          <div>
+            <dt>Linked Asset</dt>
+            <dd>{linkedAssetName}</dd>
+          </div>
+          <div>
+            <dt>Source Type</dt>
+            <dd>{sourceType}</dd>
+          </div>
+          <div>
+            <dt>Source Object</dt>
+            <dd>{sourceObjectLabel}</dd>
+          </div>
+          <div>
+            <dt>Status</dt>
+            <dd>{sourceStatus}</dd>
+          </div>
+          <template if:true={showEvidenceState}>
+            <div>
+              <dt>Evidence State</dt>
+              <dd>
+                <span
+                  class={evidenceStateClass}
+                  data-id="source-detail-evidence-state"
+                  title={evidenceStateCaveat}
+                  aria-label={evidenceStateLabel}
+                  >{evidenceStateLabel}</span
+                >
+                <p
+                  class="source-detail-evidence-caveat"
+                  data-id="source-detail-evidence-caveat"
+                >
+                  {evidenceStateCaveat}
+                </p>
+              </dd>
+            </div>
+          </template>
+          <div>
+            <dt>Org</dt>
+            <dd>{sourceOrg}</dd>
+          </div>
+          <div>
+            <dt>Last Seen</dt>
+            <dd>{lastSeen}</dd>
+          </div>
+        </dl>
+
+        <section class="source-modal-section">
+          <h3>Related Asset Details</h3>
+          <template if:true={hasRelatedAsset}>
+            <dl class="source-detail-summary">
+              <div>
+                <dt>Pay / Controlled Status</dt>
+                <dd>{relatedAsset.payTypeDisplay}</dd>
+              </div>
+              <div>
+                <dt>Vendor</dt>
+                <dd>{relatedAsset.vendorDisplay}</dd>
+              </div>
+              <div>
+                <dt>Business Owner</dt>
+                <dd>{relatedAsset.businessOwnerDisplay}</dd>
+              </div>
+              <div>
+                <dt>Technical Owner</dt>
+                <dd>{relatedAsset.technicalOwnerDisplay}</dd>
+              </div>
+              <div>
+                <dt>Renewal / Expiry Date</dt>
+                <dd>{relatedAsset.renewalDateDisplay}</dd>
+              </div>
+              <div>
+                <dt>Licence Model</dt>
+                <dd>{relatedAsset.licenceModelDisplay}</dd>
+              </div>
+              <div>
+                <dt>Licences</dt>
+                <dd>{relatedAsset.licenceSummary}</dd>
+              </div>
+              <div>
+                <dt>Usage Health</dt>
+                <dd>{relatedAsset.usageHealthDisplay}</dd>
+              </div>
+            </dl>
+          </template>
+          <template if:false={hasRelatedAsset}>
+            <p class="empty-related-text">No related asset details found.</p>
+          </template>
+        </section>
+
+        <section class="source-modal-section">
+          <h3>Related OAuth Usage</h3>
+          <template if:true={hasRelatedUsages}>
+            <div class="asset-related-list">
+              <template for:each={usages} for:item="usage">
+                <div key={usage.id} class="asset-related-row">
+                  <div>
+                    <strong>{usage.usageNameDisplay}</strong>
+                    <p>{usage.usageUserDisplay}</p>
+                  </div>
+                  <div>
+                    <strong>{usage.usageStatusDisplay}</strong>
+                    <p>{usage.usageRiskDisplay}</p>
+                  </div>
+                  <div>
+                    <strong>{usage.usageCountDisplay}</strong>
+                    <p>{usage.lastUsedDisplay}</p>
+                  </div>
+                </div>
+              </template>
+            </div>
+          </template>
+          <template if:false={hasRelatedUsages}>
+            <p class="empty-related-text">No related OAuth usage rows found.</p>
+          </template>
+        </section>
+      </div>
+
+      <footer class="slds-modal__footer">
+        <lightning-button
+          label="Close"
+          onclick={handleClose}
+        ></lightning-button>
+      </footer>
+    </div>
+  </section>
+  <div class="slds-backdrop slds-backdrop_open"></div>
+</template>

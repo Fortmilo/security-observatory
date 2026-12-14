@@ -1,0 +1,2078 @@
+{
+  "Security_Asset_Required_Role__c": {
+    "Name": {
+      "type": "AutoNumber",
+      "calculated": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "EntitlementGroup__c": {
+      "type": "Text",
+      "calculated": false,
+      "restricted": false,
+      "policy": "SANITISE_SOURCE_OR_USER_TEXT"
+    },
+    "EntitlementKey__c": {
+      "type": "Text",
+      "calculated": false,
+      "restricted": false,
+      "policy": "SANITISE_SOURCE_OR_USER_TEXT"
+    },
+    "ExpectedLicenceType__c": {
+      "type": "Picklist",
+      "calculated": false,
+      "restricted": true,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "FunctionalRole__c": {
+      "type": "Text",
+      "calculated": false,
+      "restricted": false,
+      "policy": "SANITISE_SOURCE_OR_USER_TEXT"
+    },
+    "IsRequired__c": {
+      "type": "Checkbox",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "Notes__c": {
+      "type": "LongTextArea",
+      "calculated": false,
+      "restricted": false,
+      "policy": "SANITISE_SOURCE_OR_USER_TEXT"
+    },
+    "RequiredAccessLevel__c": {
+      "type": "Picklist",
+      "calculated": false,
+      "restricted": true,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "SecurityAsset__c": {
+      "type": "Lookup",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "SourceOrgId__c": {
+      "type": "Text",
+      "calculated": false,
+      "restricted": false,
+      "policy": "SANITISE_SOURCE_OR_USER_TEXT"
+    },
+    "SourceOrgName__c": {
+      "type": "Text",
+      "calculated": false,
+      "restricted": false,
+      "policy": "SANITISE_SOURCE_OR_USER_TEXT"
+    },
+    "SourceOrgType__c": {
+      "type": "Picklist",
+      "calculated": false,
+      "restricted": true,
+      "policy": "NOT_APPLICABLE_TYPE"
+    }
+  },
+  "Security_Asset_Snapshot__c": {
+    "Name": {
+      "type": "AutoNumber",
+      "calculated": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "ActiveUserCount__c": {
+      "type": "Number",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "AnnualCost__c": {
+      "type": "Currency",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "AssetKey__c": {
+      "type": "Text",
+      "calculated": false,
+      "restricted": false,
+      "policy": "SANITISE_SOURCE_OR_USER_TEXT"
+    },
+    "AssetName__c": {
+      "type": "Text",
+      "calculated": false,
+      "restricted": false,
+      "policy": "SANITISE_SOURCE_OR_USER_TEXT"
+    },
+    "AssetStatus__c": {
+      "type": "Picklist",
+      "calculated": false,
+      "restricted": true,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "AssetType__c": {
+      "type": "Picklist",
+      "calculated": false,
+      "restricted": true,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "AssignedLicenceCount__c": {
+      "type": "Number",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "AuthenticationType__c": {
+      "type": "Picklist",
+      "calculated": false,
+      "restricted": true,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "ContractEndDate__c": {
+      "type": "Date",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "CostPerActiveUser__c": {
+      "type": "Currency",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "CostPerAssignedUser__c": {
+      "type": "Currency",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "DeltaStatus__c": {
+      "type": "Picklist",
+      "calculated": false,
+      "restricted": true,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "Evidence__c": {
+      "type": "LongTextArea",
+      "calculated": false,
+      "restricted": false,
+      "policy": "SANITISE_SOURCE_OR_USER_TEXT"
+    },
+    "ExpiryDate__c": {
+      "type": "Date",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "ExternalSystem__c": {
+      "type": "Picklist",
+      "calculated": false,
+      "restricted": true,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "LastUsedAt__c": {
+      "type": "DateTime",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "LicenceModel__c": {
+      "type": "Picklist",
+      "calculated": false,
+      "restricted": true,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "PayType__c": {
+      "type": "Picklist",
+      "calculated": false,
+      "restricted": true,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "PreviousSnapshotId__c": {
+      "type": "Text",
+      "calculated": false,
+      "restricted": false,
+      "policy": "SANITISE_SOURCE_OR_USER_TEXT"
+    },
+    "PubliclyExposed__c": {
+      "type": "Checkbox",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "PurchasedLicenceCount__c": {
+      "type": "Number",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "RenewalDate__c": {
+      "type": "Date",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "RiskLevel__c": {
+      "type": "Picklist",
+      "calculated": false,
+      "restricted": true,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "ScanDate__c": {
+      "type": "Date",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "SecurityAsset__c": {
+      "type": "Lookup",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "SecurityScan__c": {
+      "type": "MasterDetail",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "SnapshotHash__c": {
+      "type": "Text",
+      "calculated": false,
+      "restricted": false,
+      "policy": "SANITISE_SOURCE_OR_USER_TEXT"
+    },
+    "SourceObjectApiName__c": {
+      "type": "Text",
+      "calculated": false,
+      "restricted": false,
+      "policy": "SANITISE_SOURCE_OR_USER_TEXT"
+    },
+    "SourceRecordId__c": {
+      "type": "Text",
+      "calculated": false,
+      "restricted": false,
+      "policy": "SANITISE_SOURCE_OR_USER_TEXT"
+    },
+    "Source_Org__c": {
+      "type": "Lookup",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "StaleUserCount__c": {
+      "type": "Number",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "TokenCount__c": {
+      "type": "Number",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "UsageHealth__c": {
+      "type": "Picklist",
+      "calculated": false,
+      "restricted": true,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "UserCount__c": {
+      "type": "Number",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    }
+  },
+  "Security_Asset_Source__c": {
+    "Name": {
+      "type": "AutoNumber",
+      "calculated": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "AllowedLicenceCount__c": {
+      "type": "Number",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "AssetSourceKey__c": {
+      "type": "Text",
+      "calculated": false,
+      "restricted": false,
+      "policy": "SANITISE_SOURCE_OR_USER_TEXT"
+    },
+    "AvailableLicenceCount__c": {
+      "type": "Number",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "Evidence__c": {
+      "type": "LongTextArea",
+      "calculated": false,
+      "restricted": false,
+      "policy": "SANITISE_SOURCE_OR_USER_TEXT"
+    },
+    "FirstSeenAt__c": {
+      "type": "DateTime",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "IsPaidOrControlledLicence__c": {
+      "type": "Checkbox",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "LastChangedAt__c": {
+      "type": "DateTime",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "LastSeenAt__c": {
+      "type": "DateTime",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "LicenceExpiryDate__c": {
+      "type": "Date",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "LicenceName__c": {
+      "type": "Text",
+      "calculated": false,
+      "restricted": false,
+      "policy": "SANITISE_SOURCE_OR_USER_TEXT"
+    },
+    "LicenceSource__c": {
+      "type": "Picklist",
+      "calculated": false,
+      "restricted": true,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "LicenceStatus__c": {
+      "type": "Picklist",
+      "calculated": false,
+      "restricted": true,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "LicenceWarningLevel__c": {
+      "type": "Picklist",
+      "calculated": false,
+      "restricted": true,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "NamespacePrefix__c": {
+      "type": "Text",
+      "calculated": false,
+      "restricted": false,
+      "policy": "SANITISE_SOURCE_OR_USER_TEXT"
+    },
+    "RetainUntil__c": {
+      "type": "Date",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "SecurityAsset__c": {
+      "type": "Lookup",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "SnapshotHash__c": {
+      "type": "Text",
+      "calculated": false,
+      "restricted": false,
+      "policy": "SANITISE_SOURCE_OR_USER_TEXT"
+    },
+    "SourceDeveloperName__c": {
+      "type": "Text",
+      "calculated": false,
+      "restricted": false,
+      "policy": "SANITISE_SOURCE_OR_USER_TEXT"
+    },
+    "SourceObjectApiName__c": {
+      "type": "Text",
+      "calculated": false,
+      "restricted": false,
+      "policy": "SANITISE_SOURCE_OR_USER_TEXT"
+    },
+    "SourceOrgId__c": {
+      "type": "Text",
+      "calculated": false,
+      "restricted": false,
+      "policy": "SANITISE_SOURCE_OR_USER_TEXT"
+    },
+    "SourceOrgName__c": {
+      "type": "Text",
+      "calculated": false,
+      "restricted": false,
+      "policy": "SANITISE_SOURCE_OR_USER_TEXT"
+    },
+    "SourceOrgType__c": {
+      "type": "Picklist",
+      "calculated": false,
+      "restricted": true,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "SourceRecordId__c": {
+      "type": "Text",
+      "calculated": false,
+      "restricted": false,
+      "policy": "SANITISE_SOURCE_OR_USER_TEXT"
+    },
+    "SourceRecordName__c": {
+      "type": "Text",
+      "calculated": false,
+      "restricted": false,
+      "policy": "SANITISE_SOURCE_OR_USER_TEXT"
+    },
+    "SourceStatus__c": {
+      "type": "Picklist",
+      "calculated": false,
+      "restricted": true,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "SourceType__c": {
+      "type": "Picklist",
+      "calculated": false,
+      "restricted": true,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "Source_Org__c": {
+      "type": "Lookup",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "UsedLicenceCount__c": {
+      "type": "Number",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    }
+  },
+  "Security_Asset_Usage__c": {
+    "Name": {
+      "type": "AutoNumber",
+      "calculated": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "AccessMismatch__c": {
+      "type": "Checkbox",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "AssigneeDisplayName__c": {
+      "type": "Text",
+      "calculated": false,
+      "restricted": false,
+      "policy": "SANITISE_SOURCE_OR_USER_TEXT"
+    },
+    "AssignmentKey__c": {
+      "type": "Text",
+      "calculated": false,
+      "restricted": false,
+      "policy": "SANITISE_SOURCE_OR_USER_TEXT"
+    },
+    "CorrelationId__c": {
+      "type": "Text",
+      "calculated": false,
+      "restricted": false,
+      "policy": "SANITISE_SOURCE_OR_USER_TEXT"
+    },
+    "CostAllocated__c": {
+      "type": "Currency",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "Evidence__c": {
+      "type": "LongTextArea",
+      "calculated": false,
+      "restricted": false,
+      "policy": "SANITISE_SOURCE_OR_USER_TEXT"
+    },
+    "ExpectedForRole__c": {
+      "type": "Checkbox",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "FunctionalRole__c": {
+      "type": "Text",
+      "calculated": false,
+      "restricted": false,
+      "policy": "SANITISE_SOURCE_OR_USER_TEXT"
+    },
+    "LastUsedAt__c": {
+      "type": "DateTime",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "LicenceName__c": {
+      "type": "Text",
+      "calculated": false,
+      "restricted": false,
+      "policy": "SANITISE_SOURCE_OR_USER_TEXT"
+    },
+    "LicenceSource__c": {
+      "type": "Picklist",
+      "calculated": false,
+      "restricted": true,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "ProfileName__c": {
+      "type": "Text",
+      "calculated": false,
+      "restricted": false,
+      "policy": "SANITISE_SOURCE_OR_USER_TEXT"
+    },
+    "RiskLevel__c": {
+      "type": "Picklist",
+      "calculated": false,
+      "restricted": true,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "ScanDate__c": {
+      "type": "Date",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "SecurityAsset__c": {
+      "type": "Lookup",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "SecurityScan__c": {
+      "type": "MasterDetail",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "SourceObjectApiName__c": {
+      "type": "Text",
+      "calculated": false,
+      "restricted": false,
+      "policy": "SANITISE_SOURCE_OR_USER_TEXT"
+    },
+    "SourceRecordId__c": {
+      "type": "Text",
+      "calculated": false,
+      "restricted": false,
+      "policy": "SANITISE_SOURCE_OR_USER_TEXT"
+    },
+    "Source_Org__c": {
+      "type": "Lookup",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "UsageStatus__c": {
+      "type": "Picklist",
+      "calculated": false,
+      "restricted": true,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "UsageType__c": {
+      "type": "Picklist",
+      "calculated": false,
+      "restricted": true,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "UseCount__c": {
+      "type": "Number",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "UserActive__c": {
+      "type": "Checkbox",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "UserFrozen__c": {
+      "type": "Checkbox",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "UserLicence__c": {
+      "type": "Text",
+      "calculated": false,
+      "restricted": false,
+      "policy": "SANITISE_SOURCE_OR_USER_TEXT"
+    },
+    "User__c": {
+      "type": "Lookup",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "Username__c": {
+      "type": "Text",
+      "calculated": false,
+      "restricted": false,
+      "policy": "SANITISE_SOURCE_OR_USER_TEXT"
+    }
+  },
+  "Security_Asset__c": {
+    "Name": {
+      "type": "Text",
+      "calculated": false,
+      "policy": "SANITISE_SOURCE_OR_USER_TEXT"
+    },
+    "ActiveUserCount__c": {
+      "type": "Number",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "AnnualCost__c": {
+      "type": "Currency",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "AssetKey__c": {
+      "type": "Text",
+      "calculated": false,
+      "restricted": false,
+      "policy": "SANITISE_SOURCE_OR_USER_TEXT"
+    },
+    "AssetStatus__c": {
+      "type": "Picklist",
+      "calculated": false,
+      "restricted": true,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "AssetType__c": {
+      "type": "Picklist",
+      "calculated": false,
+      "restricted": true,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "AssignedLicenceCount__c": {
+      "type": "Number",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "AuthenticationType__c": {
+      "type": "Picklist",
+      "calculated": false,
+      "restricted": true,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "BusinessDescription__c": {
+      "type": "LongTextArea",
+      "calculated": false,
+      "restricted": false,
+      "policy": "SANITISE_SOURCE_OR_USER_TEXT"
+    },
+    "BusinessOwner__c": {
+      "type": "Lookup",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "CommercialComments__c": {
+      "type": "LongTextArea",
+      "calculated": false,
+      "restricted": false,
+      "policy": "SANITISE_SOURCE_OR_USER_TEXT"
+    },
+    "CommittedCost2026__c": {
+      "type": "Currency",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "ContractCost2025__c": {
+      "type": "Currency",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "ContractEndDate__c": {
+      "type": "Date",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "ContractLink__c": {
+      "type": "Url",
+      "calculated": false,
+      "restricted": false,
+      "policy": "SANITISE_SOURCE_OR_USER_TEXT"
+    },
+    "CostPerActiveUser__c": {
+      "type": "Currency",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "CostPerAssignedUser__c": {
+      "type": "Currency",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "CurrentSnapshotHash__c": {
+      "type": "Text",
+      "calculated": false,
+      "restricted": false,
+      "policy": "SANITISE_SOURCE_OR_USER_TEXT"
+    },
+    "DecommissionCandidate__c": {
+      "type": "Checkbox",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "ExpiryDate__c": {
+      "type": "Date",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "ExternalAppUrl__c": {
+      "type": "Url",
+      "calculated": false,
+      "restricted": false,
+      "policy": "SANITISE_SOURCE_OR_USER_TEXT"
+    },
+    "ExternalSystem__c": {
+      "type": "Picklist",
+      "calculated": false,
+      "restricted": true,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "FirstSeenAt__c": {
+      "type": "DateTime",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "InYearSpend__c": {
+      "type": "Currency",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "IntegrationUser__c": {
+      "type": "Lookup",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "IntegrationUsername__c": {
+      "type": "Text",
+      "calculated": false,
+      "restricted": false,
+      "policy": "SANITISE_SOURCE_OR_USER_TEXT"
+    },
+    "LastChangedAt__c": {
+      "type": "DateTime",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "LastReviewedDate__c": {
+      "type": "Date",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "LastSeenAt__c": {
+      "type": "DateTime",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "LicenceCountAfter__c": {
+      "type": "Number",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "LicenceCountBefore__c": {
+      "type": "Number",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "LicenceModel__c": {
+      "type": "Picklist",
+      "calculated": false,
+      "restricted": true,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "Notes__c": {
+      "type": "LongTextArea",
+      "calculated": false,
+      "restricted": false,
+      "policy": "SANITISE_SOURCE_OR_USER_TEXT"
+    },
+    "PayType__c": {
+      "type": "Picklist",
+      "calculated": false,
+      "restricted": true,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "ProviderContact__c": {
+      "type": "Text",
+      "calculated": false,
+      "restricted": false,
+      "policy": "SANITISE_SOURCE_OR_USER_TEXT"
+    },
+    "PubliclyExposed__c": {
+      "type": "Checkbox",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "PurchasedLicenceCount__c": {
+      "type": "Number",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "Purpose__c": {
+      "type": "LongTextArea",
+      "calculated": false,
+      "restricted": false,
+      "policy": "SANITISE_SOURCE_OR_USER_TEXT"
+    },
+    "RenewalDate__c": {
+      "type": "Date",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "RenewalTotalCost__c": {
+      "type": "Currency",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "RequiredFunctionalRoles__c": {
+      "type": "LongTextArea",
+      "calculated": false,
+      "restricted": false,
+      "policy": "SANITISE_SOURCE_OR_USER_TEXT"
+    },
+    "ReviewStatus__c": {
+      "type": "Picklist",
+      "calculated": false,
+      "restricted": true,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "RiskLevel__c": {
+      "type": "Picklist",
+      "calculated": false,
+      "restricted": true,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "SecurityNotes__c": {
+      "type": "LongTextArea",
+      "calculated": false,
+      "restricted": false,
+      "policy": "SANITISE_SOURCE_OR_USER_TEXT"
+    },
+    "SourceObjectApiName__c": {
+      "type": "Text",
+      "calculated": false,
+      "restricted": false,
+      "policy": "SANITISE_SOURCE_OR_USER_TEXT"
+    },
+    "SourceRecordId__c": {
+      "type": "Text",
+      "calculated": false,
+      "restricted": false,
+      "policy": "SANITISE_SOURCE_OR_USER_TEXT"
+    },
+    "SourceRecordName__c": {
+      "type": "Text",
+      "calculated": false,
+      "restricted": false,
+      "policy": "SANITISE_SOURCE_OR_USER_TEXT"
+    },
+    "Source_Org__c": {
+      "type": "Lookup",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "StaleUserCount__c": {
+      "type": "Number",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "TechnicalOwner__c": {
+      "type": "Lookup",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "UpliftAmount__c": {
+      "type": "Currency",
+      "calculated": true,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "UpliftPercent__c": {
+      "type": "Percent",
+      "calculated": true,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "UsageHealth__c": {
+      "type": "Picklist",
+      "calculated": false,
+      "restricted": true,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "UsedByDepartment__c": {
+      "type": "LongTextArea",
+      "calculated": false,
+      "restricted": false,
+      "policy": "SANITISE_SOURCE_OR_USER_TEXT"
+    },
+    "Vendor__c": {
+      "type": "Text",
+      "calculated": false,
+      "restricted": false,
+      "policy": "SANITISE_SOURCE_OR_USER_TEXT"
+    }
+  },
+  "Security_Finding__c": {
+    "Name": {
+      "type": "AutoNumber",
+      "calculated": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "AcceptedRiskReason__c": {
+      "type": "LongTextArea",
+      "calculated": false,
+      "restricted": false,
+      "policy": "SANITISE_SOURCE_OR_USER_TEXT"
+    },
+    "CanonicalDomain__c": {
+      "type": "Text",
+      "calculated": false,
+      "restricted": false,
+      "policy": "SANITISE_SOURCE_OR_USER_TEXT"
+    },
+    "Category__c": {
+      "type": "Picklist",
+      "calculated": false,
+      "restricted": true,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "CorrelationId__c": {
+      "type": "Text",
+      "calculated": false,
+      "restricted": false,
+      "policy": "SANITISE_SOURCE_OR_USER_TEXT"
+    },
+    "Country__c": {
+      "type": "Text",
+      "calculated": false,
+      "restricted": false,
+      "policy": "SANITISE_SOURCE_OR_USER_TEXT"
+    },
+    "DeltaStatus__c": {
+      "type": "Picklist",
+      "calculated": false,
+      "restricted": true,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "Evidence_Type__c": {
+      "type": "Picklist",
+      "calculated": false,
+      "restricted": true,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "Evidence__c": {
+      "type": "LongTextArea",
+      "calculated": false,
+      "restricted": false,
+      "policy": "SANITISE_SOURCE_OR_USER_TEXT"
+    },
+    "ExternalSystem__c": {
+      "type": "Picklist",
+      "calculated": false,
+      "restricted": true,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "FindingFingerprint__c": {
+      "type": "Text",
+      "calculated": false,
+      "restricted": false,
+      "policy": "SANITISE_SOURCE_OR_USER_TEXT"
+    },
+    "FindingKey__c": {
+      "type": "Text",
+      "calculated": false,
+      "restricted": false,
+      "policy": "SANITISE_SOURCE_OR_USER_TEXT"
+    },
+    "FirstSeenAt__c": {
+      "type": "DateTime",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "FunctionalRole__c": {
+      "type": "Text",
+      "calculated": false,
+      "restricted": false,
+      "policy": "SANITISE_SOURCE_OR_USER_TEXT"
+    },
+    "LastSeenAt__c": {
+      "type": "DateTime",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "LoginStatus__c": {
+      "type": "Text",
+      "calculated": false,
+      "restricted": false,
+      "policy": "SANITISE_SOURCE_OR_USER_TEXT"
+    },
+    "LoginType__c": {
+      "type": "Text",
+      "calculated": false,
+      "restricted": false,
+      "policy": "SANITISE_SOURCE_OR_USER_TEXT"
+    },
+    "ObservedAt__c": {
+      "type": "DateTime",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "Recommendation__c": {
+      "type": "LongTextArea",
+      "calculated": false,
+      "restricted": false,
+      "policy": "SANITISE_SOURCE_OR_USER_TEXT"
+    },
+    "ResolvedAt__c": {
+      "type": "DateTime",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "RetainUntil__c": {
+      "type": "Date",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "Review_Notes__c": {
+      "type": "LongTextArea",
+      "calculated": false,
+      "restricted": false,
+      "policy": "SANITISE_SOURCE_OR_USER_TEXT"
+    },
+    "ReviewedAt__c": {
+      "type": "DateTime",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "ReviewedBy__c": {
+      "type": "Lookup",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "RiskScore__c": {
+      "type": "Number",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "Risk_Accepted_Until__c": {
+      "type": "Date",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "ScanDate__c": {
+      "type": "Date",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "ScannerFamilyKey__c": {
+      "type": "Text",
+      "calculated": false,
+      "restricted": false,
+      "policy": "SANITISE_SOURCE_OR_USER_TEXT"
+    },
+    "SecurityAsset__c": {
+      "type": "Lookup",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "SecurityRelevant__c": {
+      "type": "Checkbox",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "SecurityScan__c": {
+      "type": "MasterDetail",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "SensitiveDataRedacted__c": {
+      "type": "Checkbox",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "Severity__c": {
+      "type": "Picklist",
+      "calculated": false,
+      "restricted": true,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "SourceObjectApiName__c": {
+      "type": "Text",
+      "calculated": false,
+      "restricted": false,
+      "policy": "SANITISE_SOURCE_OR_USER_TEXT"
+    },
+    "SourceRecordId__c": {
+      "type": "Text",
+      "calculated": false,
+      "restricted": false,
+      "policy": "SANITISE_SOURCE_OR_USER_TEXT"
+    },
+    "SourceRecordName__c": {
+      "type": "Text",
+      "calculated": false,
+      "restricted": false,
+      "policy": "SANITISE_SOURCE_OR_USER_TEXT"
+    },
+    "Source_Org__c": {
+      "type": "Lookup",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "Status__c": {
+      "type": "Picklist",
+      "calculated": false,
+      "restricted": true,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "SubjectUser__c": {
+      "type": "Lookup",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "SubjectUsername__c": {
+      "type": "Text",
+      "calculated": false,
+      "restricted": false,
+      "policy": "SANITISE_SOURCE_OR_USER_TEXT"
+    },
+    "Title__c": {
+      "type": "Text",
+      "calculated": false,
+      "restricted": false,
+      "policy": "SANITISE_SOURCE_OR_USER_TEXT"
+    }
+  },
+  "Security_Metric__c": {
+    "Name": {
+      "type": "AutoNumber",
+      "calculated": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "BooleanValue__c": {
+      "type": "Checkbox",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "DateValue__c": {
+      "type": "Date",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "DeltaDirection__c": {
+      "type": "Picklist",
+      "calculated": false,
+      "restricted": true,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "DeltaNumberValue__c": {
+      "type": "Number",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "DisplayOrder__c": {
+      "type": "Number",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "Evidence__c": {
+      "type": "LongTextArea",
+      "calculated": false,
+      "restricted": false,
+      "policy": "SANITISE_SOURCE_OR_USER_TEXT"
+    },
+    "MetricKey__c": {
+      "type": "Text",
+      "calculated": false,
+      "restricted": false,
+      "policy": "SANITISE_SOURCE_OR_USER_TEXT"
+    },
+    "MetricLabel__c": {
+      "type": "Text",
+      "calculated": false,
+      "restricted": false,
+      "policy": "SANITISE_SOURCE_OR_USER_TEXT"
+    },
+    "MetricType__c": {
+      "type": "Picklist",
+      "calculated": false,
+      "restricted": true,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "NumberValue__c": {
+      "type": "Number",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "PreviousNumberValue__c": {
+      "type": "Number",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "Recommendation__c": {
+      "type": "LongTextArea",
+      "calculated": false,
+      "restricted": false,
+      "policy": "SANITISE_SOURCE_OR_USER_TEXT"
+    },
+    "ScanDate__c": {
+      "type": "Date",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "Section__c": {
+      "type": "Picklist",
+      "calculated": false,
+      "restricted": true,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "SecurityScan__c": {
+      "type": "MasterDetail",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "Severity__c": {
+      "type": "Picklist",
+      "calculated": false,
+      "restricted": true,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "Source_Org__c": {
+      "type": "Lookup",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "TextValue__c": {
+      "type": "Text",
+      "calculated": false,
+      "restricted": false,
+      "policy": "SANITISE_SOURCE_OR_USER_TEXT"
+    }
+  },
+  "Security_Observatory_Config__c": {
+    "Name": {
+      "type": "Text",
+      "calculated": false,
+      "policy": "SANITISE_SOURCE_OR_USER_TEXT"
+    },
+    "Active__c": {
+      "type": "Checkbox",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "AllowEverythingInProduction__c": {
+      "type": "Checkbox",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "DefaultEvidenceLevel__c": {
+      "type": "Picklist",
+      "calculated": false,
+      "restricted": true,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "IntendedScanCadence__c": {
+      "type": "Picklist",
+      "calculated": false,
+      "restricted": true,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "MaxRetentionCompletedScans__c": {
+      "type": "Number",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "PreserveMonthlyBaseline__c": {
+      "type": "Checkbox",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "RetentionCompletedScans__c": {
+      "type": "Number",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "ScheduledScanFrequency__c": {
+      "type": "Picklist",
+      "calculated": false,
+      "restricted": true,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "ScheduledScanLastErrorClass__c": {
+      "type": "Picklist",
+      "calculated": false,
+      "restricted": true,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "ScheduledScanLastMessage__c": {
+      "type": "Text",
+      "calculated": false,
+      "restricted": false,
+      "policy": "SANITISE_SOURCE_OR_USER_TEXT"
+    },
+    "ScheduledScanLastOutcome__c": {
+      "type": "Picklist",
+      "calculated": false,
+      "restricted": true,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "ScheduledScanLastRunAt__c": {
+      "type": "DateTime",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "ScheduledScansEnabled__c": {
+      "type": "Checkbox",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    }
+  },
+  "Security_SBS_Control__c": {
+    "Name": {
+      "type": "Text",
+      "calculated": false,
+      "policy": "SAFE_MACHINE_GENERATED",
+      "generator": "SecuritySbsRegistryLoadService.buildControlRecord / deriveRegistryControlKey / normaliseKeySegment",
+      "reason": "Finite current package-code identity domain only: exact SBS_V0_4_0_M1 registry constant plus one of the 45 private supported catalogue control keys, and case-sensitive exact recomposition with Control_Key__c. No parent query or subscriber-editable data can extend the set. Synthetic/historical composite forms, free text, DTO, LWC and CSV remain strict. All supported identities fit the Name limit without truncation."
+    },
+    "Category_Label__c": {
+      "type": "Text",
+      "calculated": false,
+      "restricted": false,
+      "policy": "SANITISE_SOURCE_OR_USER_TEXT"
+    },
+    "Control_Key__c": {
+      "type": "Text",
+      "calculated": false,
+      "restricted": false,
+      "policy": "SANITISE_SOURCE_OR_USER_TEXT"
+    },
+    "Control_Title__c": {
+      "type": "Text",
+      "calculated": false,
+      "restricted": false,
+      "policy": "SANITISE_SOURCE_OR_USER_TEXT"
+    },
+    "Coverage_Status__c": {
+      "type": "Picklist",
+      "calculated": false,
+      "restricted": true,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "Display_Order__c": {
+      "type": "Number",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "Domain_Label__c": {
+      "type": "Text",
+      "calculated": false,
+      "restricted": false,
+      "policy": "SANITISE_SOURCE_OR_USER_TEXT"
+    },
+    "Is_Active__c": {
+      "type": "Checkbox",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "Registry_Control_Key__c": {
+      "type": "Text",
+      "calculated": false,
+      "restricted": false,
+      "policy": "SAFE_MACHINE_GENERATED",
+      "generator": "SecuritySbsRegistryLoadService.buildControlRecord / deriveRegistryControlKey / normaliseKeySegment",
+      "reason": "Finite current package-code identity domain only: exact SBS_V0_4_0_M1 registry constant plus one of the 45 private supported catalogue control keys, and case-sensitive exact recomposition with Control_Key__c. No parent query or subscriber-editable data can extend the set. Synthetic/historical composite forms, free text, DTO, LWC and CSV remain strict. All supported identities fit the Name limit without truncation."
+    },
+    "Registry__c": {
+      "type": "MasterDetail",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "Scanner_Family_Key__c": {
+      "type": "Text",
+      "calculated": false,
+      "restricted": false,
+      "policy": "SANITISE_SOURCE_OR_USER_TEXT"
+    },
+    "Scanner_Family_Keys__c": {
+      "type": "Text",
+      "calculated": false,
+      "restricted": false,
+      "policy": "SANITISE_SOURCE_OR_USER_TEXT"
+    }
+  },
+  "Security_SBS_Registry__c": {
+    "Name": {
+      "type": "Text",
+      "calculated": false,
+      "policy": "SANITISE_SOURCE_OR_USER_TEXT"
+    },
+    "Control_Count__c": {
+      "type": "Number",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "Is_Current__c": {
+      "type": "Checkbox",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "Loaded_At__c": {
+      "type": "DateTime",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "Mapping_Revision__c": {
+      "type": "Number",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "Registry_Key__c": {
+      "type": "Text",
+      "calculated": false,
+      "restricted": false,
+      "policy": "SANITISE_SOURCE_OR_USER_TEXT"
+    },
+    "Source_Label__c": {
+      "type": "Text",
+      "calculated": false,
+      "restricted": false,
+      "policy": "SANITISE_SOURCE_OR_USER_TEXT"
+    },
+    "Status__c": {
+      "type": "Picklist",
+      "calculated": false,
+      "restricted": true,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "Version_Label__c": {
+      "type": "Text",
+      "calculated": false,
+      "restricted": false,
+      "policy": "SANITISE_SOURCE_OR_USER_TEXT"
+    }
+  },
+  "Security_SBS_Upload_Audit__c": {
+    "Name": {
+      "type": "AutoNumber",
+      "calculated": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "Outcome_Message__c": {
+      "type": "LongTextArea",
+      "calculated": false,
+      "restricted": false,
+      "policy": "SANITISE_SOURCE_OR_USER_TEXT"
+    },
+    "Outcome_Reason_Code__c": {
+      "type": "Text",
+      "calculated": false,
+      "restricted": false,
+      "policy": "SANITISE_SOURCE_OR_USER_TEXT"
+    },
+    "Parsed_Control_Count__c": {
+      "type": "Number",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "Registry_Key__c": {
+      "type": "Text",
+      "calculated": false,
+      "restricted": false,
+      "policy": "SANITISE_SOURCE_OR_USER_TEXT"
+    },
+    "Resulting_Version_Label__c": {
+      "type": "Text",
+      "calculated": false,
+      "restricted": false,
+      "policy": "SANITISE_SOURCE_OR_USER_TEXT"
+    },
+    "Validation_Status__c": {
+      "type": "Picklist",
+      "calculated": false,
+      "restricted": true,
+      "policy": "NOT_APPLICABLE_TYPE"
+    }
+  },
+  "Security_Scan_Detail__c": {
+    "Name": {
+      "type": "AutoNumber",
+      "calculated": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "ApiType__c": {
+      "type": "Text",
+      "calculated": false,
+      "restricted": false,
+      "policy": "SANITISE_SOURCE_OR_USER_TEXT"
+    },
+    "Application__c": {
+      "type": "Text",
+      "calculated": false,
+      "restricted": false,
+      "policy": "SANITISE_SOURCE_OR_USER_TEXT"
+    },
+    "Browser__c": {
+      "type": "Text",
+      "calculated": false,
+      "restricted": false,
+      "policy": "SANITISE_SOURCE_OR_USER_TEXT"
+    },
+    "Count__c": {
+      "type": "Number",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "CountryIso__c": {
+      "type": "Text",
+      "calculated": false,
+      "restricted": false,
+      "policy": "SANITISE_SOURCE_OR_USER_TEXT"
+    },
+    "DetailKey__c": {
+      "type": "Text",
+      "calculated": false,
+      "restricted": false,
+      "policy": "SANITISE_SOURCE_OR_USER_TEXT"
+    },
+    "DetailType__c": {
+      "type": "Text",
+      "calculated": false,
+      "restricted": false,
+      "policy": "SANITISE_SOURCE_OR_USER_TEXT"
+    },
+    "Evidence_Type__c": {
+      "type": "Picklist",
+      "calculated": false,
+      "restricted": true,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "Evidence__c": {
+      "type": "LongTextArea",
+      "calculated": false,
+      "restricted": false,
+      "policy": "SANITISE_SOURCE_OR_USER_TEXT"
+    },
+    "FindingKey__c": {
+      "type": "Text",
+      "calculated": false,
+      "restricted": false,
+      "policy": "SANITISE_SOURCE_OR_USER_TEXT"
+    },
+    "LastObservedAt__c": {
+      "type": "DateTime",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "LoginType__c": {
+      "type": "Text",
+      "calculated": false,
+      "restricted": false,
+      "policy": "SANITISE_SOURCE_OR_USER_TEXT"
+    },
+    "MetricKey__c": {
+      "type": "Text",
+      "calculated": false,
+      "restricted": false,
+      "policy": "SANITISE_SOURCE_OR_USER_TEXT"
+    },
+    "Platform__c": {
+      "type": "Text",
+      "calculated": false,
+      "restricted": false,
+      "policy": "SANITISE_SOURCE_OR_USER_TEXT"
+    },
+    "ProfileName__c": {
+      "type": "Text",
+      "calculated": false,
+      "restricted": false,
+      "policy": "SANITISE_SOURCE_OR_USER_TEXT"
+    },
+    "Recommendation__c": {
+      "type": "LongTextArea",
+      "calculated": false,
+      "restricted": false,
+      "policy": "SANITISE_SOURCE_OR_USER_TEXT"
+    },
+    "RetainUntil__c": {
+      "type": "Date",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "RiskLevel__c": {
+      "type": "Text",
+      "calculated": false,
+      "restricted": false,
+      "policy": "SANITISE_SOURCE_OR_USER_TEXT"
+    },
+    "SBS_Coverage_Status__c": {
+      "type": "Picklist",
+      "calculated": false,
+      "restricted": true,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "ScannerFamilyKey__c": {
+      "type": "Text",
+      "calculated": false,
+      "restricted": false,
+      "policy": "SANITISE_SOURCE_OR_USER_TEXT"
+    },
+    "Section__c": {
+      "type": "Text",
+      "calculated": false,
+      "restricted": false,
+      "policy": "SANITISE_SOURCE_OR_USER_TEXT"
+    },
+    "SecurityScan__c": {
+      "type": "Lookup",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "SensitiveDataRedacted__c": {
+      "type": "Checkbox",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "SourceObjectApiName__c": {
+      "type": "Text",
+      "calculated": false,
+      "restricted": false,
+      "policy": "SANITISE_SOURCE_OR_USER_TEXT"
+    },
+    "SourceRecordId__c": {
+      "type": "Text",
+      "calculated": false,
+      "restricted": false,
+      "policy": "SANITISE_SOURCE_OR_USER_TEXT"
+    },
+    "SourceRecordName__c": {
+      "type": "Text",
+      "calculated": false,
+      "restricted": false,
+      "policy": "SANITISE_SOURCE_OR_USER_TEXT"
+    },
+    "Source_Org__c": {
+      "type": "Lookup",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "Status__c": {
+      "type": "Text",
+      "calculated": false,
+      "restricted": false,
+      "policy": "SANITISE_SOURCE_OR_USER_TEXT"
+    },
+    "SubjectName__c": {
+      "type": "Text",
+      "calculated": false,
+      "restricted": false,
+      "policy": "SANITISE_SOURCE_OR_USER_TEXT"
+    },
+    "SubjectUser__c": {
+      "type": "Lookup",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "SubjectUsername__c": {
+      "type": "Text",
+      "calculated": false,
+      "restricted": false,
+      "policy": "SANITISE_SOURCE_OR_USER_TEXT"
+    },
+    "UserActive__c": {
+      "type": "Checkbox",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "UserType__c": {
+      "type": "Text",
+      "calculated": false,
+      "restricted": false,
+      "policy": "SANITISE_SOURCE_OR_USER_TEXT"
+    }
+  },
+  "Security_Scan__c": {
+    "Name": {
+      "type": "AutoNumber",
+      "calculated": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "CompletedAt__c": {
+      "type": "DateTime",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "CorrelationId__c": {
+      "type": "Text",
+      "calculated": false,
+      "restricted": false,
+      "policy": "SANITISE_SOURCE_OR_USER_TEXT"
+    },
+    "CriticalFindings__c": {
+      "type": "Number",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "DurationMilliseconds__c": {
+      "type": "Number",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "EffectiveEvidenceLevel__c": {
+      "type": "Picklist",
+      "calculated": false,
+      "restricted": true,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "ErrorCount__c": {
+      "type": "Number",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "HealthCheckScore__c": {
+      "type": "Number",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "HighFindings__c": {
+      "type": "Number",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "InfoFindings__c": {
+      "type": "Number",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "LowFindings__c": {
+      "type": "Number",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "MediumFindings__c": {
+      "type": "Number",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "Preserve_From_Retention__c": {
+      "type": "Checkbox",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "RequestedBy__c": {
+      "type": "Lookup",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "RetainUntil__c": {
+      "type": "Date",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "RetentionCleanupState__c": {
+      "type": "Picklist",
+      "calculated": false,
+      "restricted": true,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "Retention_Baseline_At__c": {
+      "type": "DateTime",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "Retention_Baseline_Key__c": {
+      "type": "Text",
+      "calculated": false,
+      "restricted": false,
+      "policy": "SANITISE_SOURCE_OR_USER_TEXT"
+    },
+    "Retention_Baseline_Reason__c": {
+      "type": "Text",
+      "calculated": false,
+      "restricted": false,
+      "policy": "SANITISE_SOURCE_OR_USER_TEXT"
+    },
+    "Retention_Baseline_Type__c": {
+      "type": "Picklist",
+      "calculated": false,
+      "restricted": true,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "SBS_Enabled_For_Run__c": {
+      "type": "Checkbox",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "SBS_Mapping_Revision__c": {
+      "type": "Number",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "SBS_Overlay_Mode__c": {
+      "type": "Picklist",
+      "calculated": false,
+      "restricted": true,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "SBS_Registry_Key__c": {
+      "type": "Text",
+      "calculated": false,
+      "restricted": false,
+      "policy": "SANITISE_SOURCE_OR_USER_TEXT"
+    },
+    "SBS_Registry_Loaded_At__c": {
+      "type": "DateTime",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "SBS_Registry_Version__c": {
+      "type": "Text",
+      "calculated": false,
+      "restricted": false,
+      "policy": "SANITISE_SOURCE_OR_USER_TEXT"
+    },
+    "ScanDate__c": {
+      "type": "Date",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "ScanStatus__c": {
+      "type": "Picklist",
+      "calculated": false,
+      "restricted": true,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "ScanType__c": {
+      "type": "Picklist",
+      "calculated": false,
+      "restricted": true,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "SourceOrgId__c": {
+      "type": "Text",
+      "calculated": false,
+      "restricted": false,
+      "policy": "SANITISE_SOURCE_OR_USER_TEXT"
+    },
+    "SourceOrgName__c": {
+      "type": "Text",
+      "calculated": false,
+      "restricted": false,
+      "policy": "SANITISE_SOURCE_OR_USER_TEXT"
+    },
+    "Source_Org__c": {
+      "type": "Lookup",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "StartedAt__c": {
+      "type": "DateTime",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "Summary__c": {
+      "type": "LongTextArea",
+      "calculated": false,
+      "restricted": false,
+      "policy": "SANITISE_SOURCE_OR_USER_TEXT"
+    },
+    "TotalFindings__c": {
+      "type": "Number",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "WarningCount__c": {
+      "type": "Number",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    }
+  },
+  "Security_Source_Org__c": {
+    "Name": {
+      "type": "Text",
+      "calculated": false,
+      "policy": "SANITISE_SOURCE_OR_USER_TEXT"
+    },
+    "Data_Storage_Max_MB__c": {
+      "type": "Number",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "Is_Active__c": {
+      "type": "Checkbox",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "Is_Local__c": {
+      "type": "Checkbox",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "Last_Seen_At__c": {
+      "type": "DateTime",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "Notes__c": {
+      "type": "LongTextArea",
+      "calculated": false,
+      "restricted": false,
+      "policy": "SANITISE_SOURCE_OR_USER_TEXT"
+    },
+    "Org_Alias__c": {
+      "type": "Text",
+      "calculated": false,
+      "restricted": false,
+      "policy": "SANITISE_SOURCE_OR_USER_TEXT"
+    },
+    "Org_Id__c": {
+      "type": "Text",
+      "calculated": false,
+      "restricted": false,
+      "policy": "SANITISE_SOURCE_OR_USER_TEXT"
+    },
+    "Org_Type__c": {
+      "type": "Picklist",
+      "calculated": false,
+      "restricted": true,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "Raw_Organization_Type__c": {
+      "type": "Text",
+      "calculated": false,
+      "restricted": false,
+      "policy": "SANITISE_SOURCE_OR_USER_TEXT"
+    },
+    "Tooling_Connection_Attention_At__c": {
+      "type": "DateTime",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    },
+    "Tooling_Connection_Verified_At__c": {
+      "type": "DateTime",
+      "calculated": false,
+      "restricted": false,
+      "policy": "NOT_APPLICABLE_TYPE"
+    }
+  }
+}

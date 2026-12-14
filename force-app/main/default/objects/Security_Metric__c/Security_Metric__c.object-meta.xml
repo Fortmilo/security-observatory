@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <deploymentStatus>Deployed</deploymentStatus>
+    <description
+  >Stores dashboard metrics, comparison values and trend indicators for Security Observatory scans.</description>
+    <enableActivities>false</enableActivities>
+    <enableBulkApi>true</enableBulkApi>
+    <enableFeeds>false</enableFeeds>
+    <enableHistory>true</enableHistory>
+    <enableLicensing>false</enableLicensing>
+    <enableReports>true</enableReports>
+    <enableSearch>true</enableSearch>
+    <label>Security Metric</label>
+    <nameField>
+        <displayFormat>METRIC-{000000}</displayFormat>
+        <label>Security Metric Number</label>
+        <type>AutoNumber</type>
+    </nameField>
+    <pluralLabel>Security Metrics</pluralLabel>
+    <sharingModel>ControlledByParent</sharingModel>
+</CustomObject>

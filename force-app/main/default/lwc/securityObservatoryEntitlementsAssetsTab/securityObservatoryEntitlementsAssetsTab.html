@@ -1,0 +1,515 @@
+<template>
+  <section
+    class="entitlements-assets-tab"
+    data-id="entitlements-assets-tab-content"
+    aria-label="Entitlements and Assets"
+  >
+    <div
+      class="phase-one-anchor"
+      data-id="entitlements-assets-tab-anchor"
+      aria-hidden="true"
+    ></div>
+
+    <header class="entitlements-assets-header">
+      <h2>Entitlements &amp; Assets</h2>
+      <p class="section-description" data-id="entitlements-assets-intro">
+        Selected-scan licence evidence and current Observatory asset records.
+      </p>
+    </header>
+
+    <div
+      class="evidence-legend"
+      data-id="entitlements-evidence-legend"
+      aria-label="Evidence key"
+    >
+      <span><strong aria-hidden="true">&#8250;</strong> Opens evidence</span>
+      <span><strong aria-hidden="true">&#9888;</strong> Limited</span>
+      <span><strong aria-hidden="true">&#8856;</strong> Unavailable</span>
+      <span><strong aria-hidden="true">&ndash;</strong> Not assessed</span>
+    </div>
+
+    <div
+      class="summary-grid"
+      data-id="entitlements-summary"
+      aria-label="Entitlements summary"
+    >
+      <template for:each={summaryCards} for:item="card">
+        <article class="summary-card" key={card.key} data-id={card.key}>
+          <p class="summary-label">{card.label}</p>
+          <p class="summary-value">{card.value}</p>
+        </article>
+      </template>
+    </div>
+
+    <div class="entitlements-assets-section-list">
+      <c-security-observatory-disclosure-section
+        data-id="entitlements-section-licence-capacity"
+        section-key="licenceCapacity"
+        title="Licence capacity"
+        count-label={licenceCapacityCountLabel}
+        open={isLicenceCapacityOpen}
+        onsectiontoggle={handleDisclosureToggle}
+      >
+        <template if:true={isLicenceCapacityOpen}>
+          <div class="section-content" data-id="licences-entitlements-content">
+            <p class="provenance-label" data-id="licence-evidence-source">
+              Retained licence evidence
+            </p>
+
+            <template if:true={showHoldingsLoading}>
+              <div class="records-loading" data-id="holdings-loading">
+                <lightning-spinner
+                  alternative-text="Loading retained licence holdings"
+                  size="small"
+                ></lightning-spinner>
+              </div>
+            </template>
+
+            <template if:true={showHoldingsState}>
+              <p class="state-message" data-id="holdings-state">
+                {holdingsStateMessage}
+              </p>
+            </template>
+
+            <template if:true={showHoldingsEmpty}>
+              <p class="state-message" data-id="holdings-empty">None found</p>
+            </template>
+
+            <template if:true={holdingsTruncationMessage}>
+              <p class="truncation-message" data-id="holdings-truncation">
+                {holdingsTruncationMessage}
+              </p>
+            </template>
+
+            <template if:true={hasReviewHoldings}>
+              <div class="view-actions">
+                <lightning-button
+                  data-id="holding-view-toggle"
+                  label={holdingViewToggleLabel}
+                  onclick={handleHoldingViewToggle}
+                ></lightning-button>
+              </div>
+            </template>
+
+            <template if:true={showNoReviewFallback}>
+              <p class="state-message" data-id="no-review-fallback">
+                None require review. Showing all retained holdings.
+              </p>
+            </template>
+
+            <template if:true={holdings.length}>
+              <div class="filter-grid" data-id="holding-filters">
+                <lightning-input
+                  data-id="holding-search"
+                  type="search"
+                  label="Search licence holdings"
+                  value={holdingSearchTerm}
+                  onchange={handleHoldingSearch}
+                ></lightning-input>
+                <lightning-combobox
+                  data-id="holding-type-filter"
+                  label="Licence type"
+                  value={holdingTypeFilter}
+                  options={holdingTypeFilterOptions}
+                  onchange={handleHoldingTypeFilter}
+                ></lightning-combobox>
+                <lightning-combobox
+                  data-id="holding-allocation-filter"
+                  label="Allocation state"
+                  value={holdingAllocationFilter}
+                  options={holdingAllocationFilterOptions}
+                  onchange={handleHoldingAllocationFilter}
+                ></lightning-combobox>
+                <lightning-combobox
+                  data-id="holding-expiry-filter"
+                  label="Expiry state"
+                  value={holdingExpiryFilter}
+                  options={holdingExpiryFilterOptions}
+                  onchange={handleHoldingExpiryFilter}
+                ></lightning-combobox>
+                <lightning-button
+                  data-id="holding-clear-filters"
+                  label="Clear filters"
+                  onclick={handleClearHoldingFilters}
+                ></lightning-button>
+              </div>
+
+              <template if:false={hasFilteredHoldings}>
+                <p class="state-message" data-id="holdings-filter-empty">
+                  None found
+                </p>
+              </template>
+
+              <template if:true={hasFilteredHoldings}>
+                <div class="table-export-actions">
+                  <lightning-button
+                    data-id="licence-holdings-export"
+                    label="Export licence holdings CSV"
+                    onclick={handleExportLicenceHoldings}
+                  ></lightning-button>
+                </div>
+              </template>
+
+              <div class="holding-groups" data-id="holding-groups">
+                <template for:each={filteredHoldingGroups} for:item="group">
+                  <section
+                    class="holding-group"
+                    key={group.key}
+                    data-group-key={group.key}
+                    aria-label={group.label}
+                  >
+                    <div class="group-heading">
+                      <h3>{group.label}</h3>
+                      <span>{group.countLabel}</span>
+                    </div>
+                    <div class="table-scroll">
+                      <table class="compact-table">
+                        <thead>
+                          <tr>
+                            <th scope="col">Licence</th>
+                            <th scope="col">Allocation</th>
+                            <th scope="col">Expiry</th>
+                            <th scope="col">Review state</th>
+                            <th scope="col">Assignments</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <template for:each={group.rows} for:item="holding">
+                            <tr key={holding.id} data-holding-id={holding.id}>
+                              <th scope="row">{holding.licenceName}</th>
+                              <td>{holding.allocationLabel}</td>
+                              <td>{holding.expiryLabel}</td>
+                              <td>{holding.reviewLabel}</td>
+                              <td>
+                                <template
+                                  if:true={holding.assignmentActionInteractive}
+                                >
+                                  <button
+                                    class="text-button"
+                                    type="button"
+                                    data-id="open-assignments"
+                                    data-holding-id={holding.id}
+                                    data-assignment-state={holding.assignmentActionState}
+                                    aria-label={holding.assignmentAriaLabel}
+                                    onclick={handleOpenAssignments}
+                                  >
+                                    {holding.assignmentActionLabel}
+                                  </button>
+                                </template>
+                                <template
+                                  if:false={holding.assignmentActionInteractive}
+                                >
+                                  <span
+                                    data-id="assignment-state"
+                                    data-holding-id={holding.id}
+                                    data-assignment-state={holding.assignmentActionState}
+                                  >
+                                    {holding.assignmentActionLabel}
+                                  </span>
+                                </template>
+                              </td>
+                            </tr>
+                          </template>
+                        </tbody>
+                      </table>
+                    </div>
+                  </section>
+                </template>
+              </div>
+            </template>
+          </div>
+        </template>
+      </c-security-observatory-disclosure-section>
+
+      <c-security-observatory-disclosure-section
+        data-id="entitlements-section-asset-register"
+        section-key="assetRegister"
+        title="Asset register"
+        count-label={assetRegisterCountLabel}
+        open={isAssetRegisterOpen}
+        onsectiontoggle={handleDisclosureToggle}
+      >
+        <template if:true={isAssetRegisterOpen}>
+          <div class="section-content" data-id="asset-register-content">
+            <p class="provenance-label">Current Observatory records</p>
+
+            <template if:true={showAssetsLoading}>
+              <div class="records-loading" data-id="assets-loading">
+                <lightning-spinner
+                  alternative-text="Loading current asset records"
+                  size="small"
+                ></lightning-spinner>
+              </div>
+            </template>
+
+            <template if:true={showAssetsUnavailable}>
+              <p class="state-message" data-id="assets-unavailable">
+                {assetLoadMessage}
+              </p>
+            </template>
+
+            <template if:true={assetTruncationMessage}>
+              <p class="truncation-message" data-id="assets-truncation">
+                {assetTruncationMessage}
+              </p>
+            </template>
+
+            <template if:true={assetLoadState}>
+              <div class="compact-filter-grid" data-id="asset-filters">
+                <lightning-input
+                  data-id="asset-search"
+                  type="search"
+                  label="Search asset register"
+                  value={assetSearchTerm}
+                  onchange={handleAssetSearch}
+                ></lightning-input>
+                <lightning-combobox
+                  data-id="asset-type-filter"
+                  label="Asset type"
+                  value={assetTypeFilter}
+                  options={assetTypeFilterOptions}
+                  onchange={handleAssetTypeFilter}
+                ></lightning-combobox>
+                <lightning-combobox
+                  data-id="asset-status-filter"
+                  label="Asset state"
+                  value={assetStatusFilter}
+                  options={assetStatusFilterOptions}
+                  onchange={handleAssetStatusFilter}
+                ></lightning-combobox>
+              </div>
+            </template>
+
+            <template if:true={showAssetsEmpty}>
+              <p class="state-message" data-id="assets-empty">None found</p>
+            </template>
+
+            <template if:true={showAssetsTable}>
+              <div class="table-export-actions">
+                <lightning-button
+                  data-id="asset-register-export"
+                  label="Export asset register CSV"
+                  onclick={handleExportAssetRegister}
+                ></lightning-button>
+              </div>
+              <c-soc-table-shell
+                data-id="assets-table"
+                key-field="id"
+                rows={visibleAssets}
+                columns={visibleAssetColumns}
+                onrowaction={handleAssetRowAction}
+              >
+              </c-soc-table-shell>
+            </template>
+          </div>
+        </template>
+      </c-security-observatory-disclosure-section>
+
+      <c-security-observatory-disclosure-section
+        data-id="entitlements-section-linked-salesforce-records"
+        section-key="linkedSalesforceRecords"
+        title="Linked Salesforce records"
+        count-label={linkedSalesforceRecordsCountLabel}
+        open={isLinkedSalesforceRecordsOpen}
+        onsectiontoggle={handleDisclosureToggle}
+      >
+        <template if:true={isLinkedSalesforceRecordsOpen}>
+          <div
+            class="section-content"
+            data-id="linked-salesforce-records-content"
+          >
+            <p class="provenance-label">Current Observatory source links</p>
+
+            <template if:true={showAssetSourcesLoading}>
+              <div class="records-loading" data-id="asset-sources-loading">
+                <lightning-spinner
+                  alternative-text="Loading linked Salesforce records"
+                  size="small"
+                ></lightning-spinner>
+              </div>
+            </template>
+
+            <template if:true={showAssetSourcesUnavailable}>
+              <p class="state-message" data-id="asset-sources-unavailable">
+                {assetSourceLoadMessage}
+              </p>
+            </template>
+
+            <template if:true={assetSourceTruncationMessage}>
+              <p class="truncation-message" data-id="asset-sources-truncation">
+                {assetSourceTruncationMessage}
+              </p>
+            </template>
+
+            <template if:true={assetSourceLoadState}>
+              <div class="compact-filter-grid" data-id="asset-source-filters">
+                <lightning-input
+                  data-id="asset-source-search"
+                  type="search"
+                  label="Search linked Salesforce records"
+                  value={assetSourceSearchTerm}
+                  onchange={handleAssetSourceSearch}
+                ></lightning-input>
+                <lightning-combobox
+                  data-id="asset-source-type-filter"
+                  label="Source type"
+                  value={assetSourceTypeFilter}
+                  options={assetSourceTypeFilterOptions}
+                  onchange={handleAssetSourceTypeFilter}
+                ></lightning-combobox>
+                <lightning-combobox
+                  data-id="asset-source-status-filter"
+                  label="Source state"
+                  value={assetSourceStatusFilter}
+                  options={assetSourceStatusFilterOptions}
+                  onchange={handleAssetSourceStatusFilter}
+                ></lightning-combobox>
+              </div>
+            </template>
+
+            <template if:true={showAssetSourcesEmpty}>
+              <p class="state-message" data-id="asset-sources-empty">
+                None found
+              </p>
+            </template>
+
+            <template if:true={showAssetSourcesTable}>
+              <div class="table-export-actions">
+                <lightning-button
+                  data-id="linked-salesforce-records-export"
+                  label="Export linked Salesforce records CSV"
+                  onclick={handleExportLinkedSalesforceRecords}
+                ></lightning-button>
+              </div>
+              <c-soc-table-shell
+                data-id="asset-sources-table"
+                key-field="id"
+                rows={visibleAssetSources}
+                columns={assetSourceColumns}
+              >
+              </c-soc-table-shell>
+            </template>
+          </div>
+        </template>
+      </c-security-observatory-disclosure-section>
+    </div>
+  </section>
+
+  <template if:true={isAssignmentModalOpen}>
+    <div class="modal-backdrop" data-id="assignment-backdrop"></div>
+    <section
+      class="assignment-modal"
+      data-id="assignment-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="assignment-dialog-title"
+      tabindex="-1"
+      onkeydown={handleAssignmentDialogKeydown}
+    >
+      <header class="modal-header">
+        <div>
+          <p class="provenance-label">Selected-scan retained evidence</p>
+          <h2 id="assignment-dialog-title">{selectedHoldingName}</h2>
+          <p class="section-description">Assigned users</p>
+        </div>
+        <button
+          class="icon-button"
+          type="button"
+          data-id="assignment-close"
+          aria-label="Close assigned users"
+          onclick={handleCloseAssignments}
+        >
+          ×
+        </button>
+      </header>
+
+      <div class="modal-body">
+        <p class="state-message" data-id="assignment-coverage-note">
+          Retained assignment evidence only. Capture status applies to the
+          selected scan; this view never queries live assignments.
+        </p>
+        <template if:true={assignmentCaptureMessage}>
+          <p class="state-message" data-id="assignment-capture-status">
+            {assignmentCaptureMessage}
+          </p>
+        </template>
+        <lightning-input
+          data-id="assignment-search"
+          type="search"
+          label="Search retained assignments"
+          value={assignmentSearchTerm}
+          onchange={handleAssignmentSearch}
+        ></lightning-input>
+
+        <template if:true={assignmentIsLoading}>
+          <div class="records-loading" data-id="assignments-loading">
+            <lightning-spinner
+              alternative-text="Loading retained assignments"
+              size="small"
+            ></lightning-spinner>
+          </div>
+        </template>
+
+        <template if:true={assignmentLoadError}>
+          <p class="state-message" data-id="assignments-unavailable">
+            {assignmentLoadError}
+          </p>
+        </template>
+
+        <template if:true={showAssignmentEmpty}>
+          <p class="state-message" data-id="assignments-empty">
+            {assignmentEmptyMessage}
+          </p>
+        </template>
+
+        <template if:true={assignmentResultMessage}>
+          <p class="truncation-message" data-id="assignment-result-message">
+            {assignmentResultMessage}
+          </p>
+        </template>
+
+        <template if:true={showAssignmentRows}>
+          <div class="table-scroll">
+            <table class="compact-table" data-id="assignment-table">
+              <thead>
+                <tr>
+                  <th scope="col">Assignee</th>
+                  <th scope="col">Username</th>
+                  <th scope="col">Active state</th>
+                  <th scope="col">Captured</th>
+                </tr>
+              </thead>
+              <tbody>
+                <template for:each={assignmentRows} for:item="assignment">
+                  <tr key={assignment.id}>
+                    <th scope="row">{assignment.displayName}</th>
+                    <td>{assignment.username}</td>
+                    <td>{assignment.active}</td>
+                    <td>{assignment.observed}</td>
+                  </tr>
+                </template>
+              </tbody>
+            </table>
+          </div>
+        </template>
+
+        <template if:true={assignmentHasMore}>
+          <lightning-button
+            data-id="assignment-load-more"
+            label="Load more"
+            disabled={assignmentLoadMoreDisabled}
+            onclick={handleAssignmentLoadMore}
+          ></lightning-button>
+        </template>
+      </div>
+
+      <footer class="modal-footer">
+        <lightning-button
+          data-id="assignment-footer-close"
+          label="Close"
+          onclick={handleCloseAssignments}
+        ></lightning-button>
+      </footer>
+    </section>
+  </template>
+</template>

@@ -1,0 +1,87 @@
+<template>
+  <section data-id="dashboard-trust-strip" aria-label="Scan trust and status">
+    <dl class="compact-trust-bar">
+      <div
+        class="dashboard-trust-item dashboard-trust-item-scan"
+        data-id="trust-latest-scan"
+      >
+        <dt class="label">Latest scan</dt>
+        <dd class="dashboard-trust-scan-value">
+          <span class="dashboard-trust-value">{scanId}</span>
+          <template if:true={hasTimestamp}>
+            <span class="dashboard-trust-meta" data-id="trust-timestamp">
+              <span class="dashboard-trust-timestamp-label"
+                >{timestampLabel}</span
+              >
+              <time datetime={timestamp}>
+                <lightning-formatted-date-time
+                  data-id="trust-timestamp-value"
+                  value={timestamp}
+                  year="numeric"
+                  month="short"
+                  day="numeric"
+                  hour="numeric"
+                  minute="2-digit"
+                  time-zone={timeZone}
+                  time-zone-name="short"
+                ></lightning-formatted-date-time>
+              </time>
+            </span>
+          </template>
+          <template if:true={showTimestampUnavailable}>
+            <span
+              class="dashboard-trust-meta"
+              data-id="trust-timestamp-unavailable"
+            >
+              <span class="dashboard-trust-timestamp-label"
+                >{timestampLabel}</span
+              >
+              <span>Not captured</span>
+            </span>
+          </template>
+        </dd>
+      </div>
+
+      <template if:true={hasScan}>
+        <div class="dashboard-trust-item" data-id="trust-status">
+          <dt class="label">
+            Status
+            <lightning-helptext
+              data-id="trust-status-help"
+              content={computedStatusHelpText}
+            ></lightning-helptext>
+          </dt>
+          <dd>
+            <span class={computedStatusClass}>{statusLabel}</span>
+          </dd>
+        </div>
+
+        <div class="dashboard-trust-item" data-id="trust-evidence-visibility">
+          <dt class="label">
+            Evidence
+            <lightning-helptext
+              data-id="trust-evidence-health-help"
+              content={computedEvidenceHealthHelpText}
+            ></lightning-helptext>
+          </dt>
+          <dd>
+            <span class={computedEvidenceHealthClass}
+              >{evidenceHealthLabel}</span
+            >
+          </dd>
+        </div>
+      </template>
+
+      <div class={computedOrgTypeClass} data-id="org-type-warning">
+        <dt class="label">
+          Org
+          <lightning-helptext
+            data-id="trust-org-type-help"
+            content={computedOrgTypeHelpText}
+          ></lightning-helptext>
+        </dt>
+        <dd class="dashboard-trust-value">{orgTypeLabel}</dd>
+      </div>
+    </dl>
+  </section>
+</template>

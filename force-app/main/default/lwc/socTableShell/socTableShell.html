@@ -1,0 +1,12 @@
+<template>
+  <div class="table-shell" data-id="table-shell">
+    <lightning-datatable
+      key-field={keyField}
+      data={rows}
+      columns={columns}
+      hide-checkbox-column
+      onrowaction={handleRowAction}
+    >
+    </lightning-datatable>
+  </div>
+</template>

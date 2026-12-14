@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>UsageType__c</fullName>
+    <label>Usage Type</label>
+    <required>false</required>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value><fullName>OAuth Token</fullName><default
+        >false</default><label>OAuth Token</label></value>
+            <value><fullName>Permission Set Assignment</fullName><default
+        >false</default><label>Permission Set Assignment</label></value>
+            <value><fullName>Permission Set Licence</fullName><default
+        >false</default><label>Permission Set Licence</label></value>
+            <value><fullName>Package Licence</fullName><default
+        >false</default><label>Package Licence</label></value>
+            <value><fullName>Salesforce User Licence</fullName><default
+        >false</default><label>Salesforce User Licence</label></value>
+            <value><fullName>Session</fullName><default>false</default><label
+        >Session</label></value>
+            <value><fullName>Login</fullName><default>false</default><label
+        >Login</label></value>
+            <value><fullName>Manual Owner</fullName><default
+        >false</default><label>Manual Owner</label></value>
+            <value><fullName>Required Role</fullName><default
+        >false</default><label>Required Role</label></value>
+            <value><fullName>Integration User</fullName><default
+        >false</default><label>Integration User</label></value>
+            <value><fullName>Unknown</fullName><default>false</default><label
+        >Unknown</label></value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

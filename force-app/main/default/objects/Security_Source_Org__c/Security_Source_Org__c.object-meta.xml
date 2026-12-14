@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <deploymentStatus>Deployed</deploymentStatus>
+    <description
+  >Represents safe Salesforce org identity, descriptive source context and durable data-storage capacity for Security Observatory scan output. Stores no remaining-capacity snapshots, sessions, tokens, secrets, raw IP addresses, auth headers, private keys or certificate bodies.</description>
+    <enableActivities>false</enableActivities>
+    <enableBulkApi>true</enableBulkApi>
+    <enableFeeds>false</enableFeeds>
+    <enableHistory>true</enableHistory>
+    <enableLicensing>false</enableLicensing>
+    <enableReports>true</enableReports>
+    <enableSearch>true</enableSearch>
+    <label>Security Source Org</label>
+    <nameField>
+        <label>Source Org Name</label>
+        <type>Text</type>
+    </nameField>
+    <pluralLabel>Security Source Orgs</pluralLabel>
+    <sharingModel>ReadWrite</sharingModel>
+    <visibility>Public</visibility>
+</CustomObject>

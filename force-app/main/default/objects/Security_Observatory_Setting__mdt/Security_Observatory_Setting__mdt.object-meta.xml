@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description
+  >Stores Security Observatory runtime settings. This Custom Metadata Type must not store secrets, tokens, session IDs, certificate bodies, raw IP addresses or sensitive payloads.</description>
+    <label>Security Observatory Setting</label>
+    <pluralLabel>Security Observatory Settings</pluralLabel>
+    <visibility>Public</visibility>
+</CustomObject>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>SecurityScan__c</fullName>
+    <label>Security Scan</label>
+    <referenceTo>Security_Scan__c</referenceTo>
+    <relationshipLabel>Security Metrics</relationshipLabel>
+    <relationshipName>SecurityMetrics</relationshipName>
+    <reparentableMasterDetail>true</reparentableMasterDetail>
+    <type>MasterDetail</type>
+</CustomField>

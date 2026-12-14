@@ -1,0 +1,75 @@
+<template>
+  <section class="disclosure-section" data-id="disclosure-section">
+    <div class="disclosure-row">
+      <button
+        class="disclosure-toggle"
+        type="button"
+        aria-expanded={ariaExpanded}
+        onclick={handleToggle}
+      >
+        <lightning-icon
+          class="disclosure-chevron"
+          icon-name={chevronIconName}
+          alternative-text=""
+          size="x-small"
+        ></lightning-icon>
+        <span class="disclosure-title">{title}</span>
+        <template if:true={showToggleStateLabel}>
+          <span class="disclosure-toggle-state">{toggleStateLabel}</span>
+        </template>
+      </button>
+
+      <template if:true={showAction}>
+        <button
+          class="disclosure-action slds-button slds-button_neutral"
+          data-id="disclosure-action"
+          type="button"
+          aria-label={resolvedActionAriaLabel}
+          title={resolvedActionTitle}
+          disabled={isActionDisabled}
+          onclick={handleAction}
+        >
+          {actionLabel}
+        </button>
+        <template if:true={showActionAssistiveText}>
+          <span
+            class="slds-assistive-text"
+            data-id="disclosure-action-assistive-text"
+          >
+            {actionDisabledText}
+          </span>
+        </template>
+      </template>
+
+      <template if:true={showHelp}>
+        <button
+          class="disclosure-help"
+          data-id="disclosure-help"
+          type="button"
+          aria-expanded={helpAriaExpanded}
+          onclick={handleHelpToggle}
+        >
+          Evidence and limitations
+        </button>
+      </template>
+
+      <template if:true={badgeLabel}>
+        <span class={badgeClass} data-id="disclosure-badge">
+          {badgeLabel}
+        </span>
+      </template>
+    </div>
+
+    <template if:true={isHelpOpen}>
+      <p class="disclosure-help-content" data-id="disclosure-help-content">
+        {helpText}
+      </p>
+    </template>
+
+    <template if:true={isOpen}>
+      <div class="disclosure-body" data-id="disclosure-body">
+        <slot></slot>
+      </div>
+    </template>
+  </section>
+</template>

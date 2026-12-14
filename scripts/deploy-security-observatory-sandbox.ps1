@@ -1013,13 +1013,13 @@ try {
             -MetadataName $selfCalloutExternalClientAppName
 
         if (-not $externalClientAppExists) {
-            Write-CompletionState -State "SELF_CALLOUT_SETUP_REQUIRED" -Message "Create and configure subscriber-specific ExternalClientApplication:$selfCalloutExternalClientAppName in Salesforce Setup, complete its OAuth settings and callback, then rerun with -ResumeSelfCalloutSetup. The subscriber-owned Auth Provider still requires Consumer Key / Consumer Secret configuration. Metadata presence is never readiness proof. Exit code: 20."
+            Write-CompletionState -State "SELF_CALLOUT_SETUP_REQUIRED" -Message "Create and configure subscriber-specific ExternalClientApplication:$selfCalloutExternalClientAppName in Salesforce Setup, complete its OAuth settings and callback, then rerun with -ResumeSelfCalloutSetup. Save the External Client App Consumer Key / Consumer Secret as Client ID / Client Secret on External Auth Identity Provider:Security_Observatory_Self_EAIP. Metadata presence is never readiness proof. Exit code: 20."
             $scriptExitCode = 20
             break deploymentGate
         }
 
         if (-not $SelfCalloutPrincipalExists) {
-            Write-CompletionState -State "SELF_CALLOUT_PRINCIPAL_REQUIRED" -Message "Complete the subscriber External Client App OAuth settings, callback and Consumer Key / Consumer Secret configuration for subscriber-owned AuthProvider:$selfCalloutAuthProviderName, confirm packaged principal $selfCalloutPrincipalReference exists, replace the packaged .invalid Named Credential URL with this org's My Domain base URL, and enable callouts only after the OAuth chain is ready. Then rerun with -ResumeSelfCalloutSetup -SelfCalloutPrincipalExists. Exit code: 22."
+            Write-CompletionState -State "SELF_CALLOUT_PRINCIPAL_REQUIRED" -Message "Complete the subscriber External Client App OAuth settings, callback and Client ID / Client Secret configuration on External Auth Identity Provider:Security_Observatory_Self_EAIP using the External Client App Consumer Key / Consumer Secret, confirm packaged principal $selfCalloutPrincipalReference exists, replace the packaged .invalid Named Credential URL with this org's My Domain base URL, and enable callouts only after the OAuth chain is ready. Then rerun with -ResumeSelfCalloutSetup -SelfCalloutPrincipalExists. Exit code: 22."
             $scriptExitCode = 22
             break deploymentGate
         }

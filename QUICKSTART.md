@@ -50,7 +50,7 @@ From the project folder in PowerShell, run:
 .\scripts\deploy-security-observatory-sandbox.ps1 -TargetOrg so-clean-sandbox
 ```
 
-The helper checks the target and deploys the dependency-safe source. A fresh installation is expected to pause with `SELF_CALLOUT_SETUP_REQUIRED` and exit code `20` because the OAuth app must be configured in the subscriber org. This is a setup checkpoint, **not** a completed installation. Do not treat metadata deployment alone as success.
+| `SELF_CALLOUT_SETUP_REQUIRED` (20) | Expected fresh-org pause. Complete the External Client App and `Security_Observatory_Self_EAIP` setup above; the status alone does not establish readiness. |
 
 ## Assign the administrator permission set
 
@@ -60,12 +60,11 @@ The Admin set is required for app setup actions and grants the exact self-callou
 
 ## OAuth and Named Credential setup
 
-The package identifiers and fields present in the deployment helper and metadata are:
+The packaged OAuth chain has these names and settings:
 
 | Salesforce Setup item | Verified name/value |
 | --- | --- |
-| External Client App required by the deployment helper | API name `Security_Observatory_Self_Client`; label `Security Observatory Self Client` |
-| Auth Provider | `Security_Observatory_Self_Auth` |
+| External Client App | API name `Security_Observatory_Self_Client`; label `Security Observatory Self Client` |
 | External Auth Identity Provider | `Security_Observatory_Self_EAIP` |
 | External Credential | `Security_Observatory_Self_EC` |
 | Named Principal | `Security_Observatory_Self_Principal` |
@@ -73,39 +72,39 @@ The package identifiers and fields present in the deployment helper and metadata
 | External Credential scope | `api refresh_token` |
 | OAuth flow properties in metadata | Authorization Code, PKCE enabled, client authentication `ClientSecretBasic` |
 
-The Salesforce Setup navigation is **Setup → External Client Apps → External Client App Manager** for an app, **Setup → Auth. Providers** for `Security_Observatory_Self_Auth`, and **Setup → Named Credentials** for `Security_Observatory_Self_EAIP`, `Security_Observatory_Self_EC`, and `Security_Observatory_Self`. In the External Credential, open **Principals → Security_Observatory_Self_Principal → Actions → Authenticate**. The Named Credential placeholder URL is `https://security-observatory.invalid`; it must be replaced with the target org’s **My Domain base URL**, with no path, and callouts enabled only after OAuth is ready. The OAuth authorize and token paths are `/services/oauth2/authorize` and `/services/oauth2/token`; the org-specific base URL is not a fixed project value.
+Follow this procedure:
 
-### Stop before entering OAuth secrets
+1. In Salesforce Setup, open **External Client Apps > External Client App Manager > New**. Set the app name and API name to `Security_Observatory_Self_Client` (label `Security Observatory Self Client`). Do not create `Security_Observatory_Local_Tooling`.
+2. Expand **API (Enable OAuth Settings)** and enable OAuth. Use the callback URL shown in **Security Observatory > Dashboard > setup instructions > Copy callback URL**. Select **Manage user data via APIs (api)** and **Perform requests at any time (refresh_token, offline_access)**. Turn on **Require Secret for Web Server Flow** and **Require Secret for Refresh Token Flow**, then create the app.
+3. On the new app, open **Settings > OAuth Settings** and copy its Consumer Key and Consumer Secret. In Setup, open **Named Credentials > External Auth Identity Providers > Security_Observatory_Self_EAIP**, edit it, and enter Consumer Key as **Client ID** and Consumer Secret as **Client Secret**. Save. This is the credential destination for the packaged OAuth flow: the packaged `Security_Observatory_Self_EC` explicitly references `Security_Observatory_Self_EAIP`.
+4. In `Security_Observatory_Self_EAIP`, set the Authorize URL and Token URL to the target org's My Domain base URL followed by `/services/oauth2/authorize` and `/services/oauth2/token`. The packaged `.invalid` URLs are placeholders. The dashboard's **Prepare Endpoints** action can populate org-specific endpoints; review the saved values in Setup.
+5. In **Setup > Named Credentials > External Credentials > Security_Observatory_Self_EC**, confirm the `Security_Observatory_Self_Principal` principal and `api refresh_token` scope. Open the principal's **Actions > Authenticate** and complete Salesforce consent. Assign **Security Observatory Admin** only to the intended administrator; that permission set grants access to the named principal.
+6. Open **Setup > Named Credentials > Security_Observatory_Self**. Replace `https://security-observatory.invalid` with the My Domain base URL only (no path), enable callouts, and save after the OAuth chain is configured.
 
-The published source currently gives two different OAuth recipes. The deployment script requires `Security_Observatory_Self_Client` and says to configure Consumer Key/Consumer Secret on Auth Provider `Security_Observatory_Self_Auth`. The dashboard’s Setup OAuth instructions instead say to create an app named `Security_Observatory_Local_Tooling` and put its Client ID/Client Secret on `Security_Observatory_Self_EAIP`. The metadata does not reconcile these names or secret destinations.
+**Deployment-helper note:** `Security_Observatory_Self_Auth` is a separate source-development bootstrap dependency, not the packaged OAuth credential destination. The helper checkpoints identify `Security_Observatory_Self_EAIP` for the External Client App Consumer Key / Consumer Secret as Client ID / Client Secret. Its `SELF_CALLOUT_*` statuses and resume flags are deployment checkpoints, not live proof that OAuth, principal authentication, endpoint URLs, or callouts work. Keep secrets out of source files, chat, and command history.
 
-For reference, the dashboard wizard’s current instructions are: open **Setup → External Client Apps → External Client App Manager → New**; it says to use `Security_Observatory_Local_Tooling` for both Name and API Name, enable OAuth, use the callback URL shown by **Security Observatory → Dashboard → setup instructions → Copy callback URL**, select **Manage user data via APIs (api)** and **Perform requests at any time (refresh_token, offline_access)**, and turn on **Require Secret for Web Server Flow** and **Require Secret for Refresh Token Flow**. It then says to retrieve the new app’s Consumer Key/Secret and save them as Client ID/Client Secret on `Security_Observatory_Self_EAIP`. These steps conflict with the deployment helper’s required app name and credential destination above; they are included to identify the discrepancy, **not as safe instructions to execute**.
-
-Because these recipes conflict, do not create a second app, copy secrets into both records, or guess which recipe is correct. Ask the Fortmilo maintainer to align the public setup instructions before completing OAuth or resuming deployment. Keep consumer secrets out of source files, chat, and command history. The dashboard’s **Prepare Endpoints** action can derive org-specific endpoints, but it does not resolve the app-name/secret-destination conflict.
-
-Once the published instructions are aligned, the helper’s later checkpoints are:
+After completing and verifying the OAuth and Named Credential setup in Salesforce, the helper's later checkpoints are:
 
 ```powershell
 .\scripts\deploy-security-observatory-sandbox.ps1 -TargetOrg so-clean-sandbox -ResumeSelfCalloutSetup
 ```
 
-After OAuth, the Named Credential URL, and callout enablement are complete:
+After confirming the OAuth, principal, My Domain URL, and callout settings in Setup:
 
 ```powershell
 .\scripts\deploy-security-observatory-sandbox.ps1 -TargetOrg so-clean-sandbox -ResumeSelfCalloutSetup -SelfCalloutPrincipalExists
 ```
 
-After manually assigning the Admin permission set and authenticating the named principal:
+After assigning the Admin permission set and authenticating the named principal:
 
 ```powershell
 .\scripts\deploy-security-observatory-sandbox.ps1 -TargetOrg so-clean-sandbox -ResumeSelfCalloutSetup -SelfCalloutPrincipalExists -AdminPrincipalReady
 ```
 
-The final command runs the `Security_Observatory_All` Apex test suite, then reports `TOOLING_SMOKE_REQUIRED` (exit code `24`). That state means a live application smoke check is still required; passing Apex tests alone is not readiness proof. These later commands are documented for after the OAuth instructions have been reconciled; do not use them to bypass the stop above.
-
+The final command runs the `Security_Observatory_All` Apex test suite, then reports `TOOLING_SMOKE_REQUIRED` (exit code `24`). That state means a live application smoke check is still required; passing Apex tests alone is not readiness proof. The resume flags are operator assertions; proceed only after checking the corresponding state in Salesforce Setup.
 ## First scan and success indicators
 
-After setup is aligned and the helper has completed its gates, open the Salesforce App Launcher, choose **Security Observatory**, and open **Dashboard**. In the setup checklist, select **Verify Tooling connection** and confirm the live readiness state is **READY**. Then select **Run Scan**. The app reports **Security scan queued** and, after completion, **The scan completed. Results have been refreshed.** Review Evidence health and warnings; unavailable evidence must not be treated as a clean result.
+After completing the OAuth procedure and the helper checkpoints, open the Salesforce App Launcher, choose **Security Observatory**, and open **Dashboard**. In the setup checklist, select **Verify Tooling connection** and confirm the live readiness state is **READY**. Then select **Run Scan**. The app reports **Security scan queued** and, after completion, **The scan completed. Results have been refreshed.** Review Evidence health and warnings; unavailable evidence must not be treated as a clean result.
 
 The source metadata and this guide have not been used to claim that a clean-org installation, OAuth flow, Apex suite, Tooling smoke, or production certification has passed. A finished deployment requires successful target-org checks, authenticated principal, live Tooling readiness, and a completed scan.
 
@@ -115,9 +114,9 @@ The source metadata and this guide have not been used to claim that a clean-org 
 | --- | --- |
 | `sf` is not recognized | Reopen PowerShell after installing Salesforce CLI. If needed, rerun its official installer. |
 | `Target org access` fails or the alias is unknown | Run `sf org list`, then repeat the sandbox login command and confirm `so-clean-sandbox` appears. |
-| `SELF_CALLOUT_SETUP_REQUIRED` (20) | Expected fresh-org pause. OAuth setup is incomplete; follow the stop above and do not treat it as ready. |
-| `SELF_CALLOUT_PRINCIPAL_REQUIRED` (22) | The helper cannot confirm the OAuth app, principal, My Domain URL, and callout settings. Verify each in Setup after instructions are aligned. |
+| `SELF_CALLOUT_SETUP_REQUIRED` (20) | Expected fresh-org pause. Complete the External Client App and `Security_Observatory_Self_EAIP` setup above; the status alone does not establish readiness. |
+| `SELF_CALLOUT_PRINCIPAL_REQUIRED` (22) | Verify the OAuth app, EAIP credentials and endpoints, principal, My Domain URL, and callout setting directly in Setup before resuming. |
 | `PRINCIPAL_AUTH_REQUIRED` (23) | Manually assign **Security Observatory Admin** to the intended administrator and authenticate `Security_Observatory_Self_Principal` from its External Credential page. |
 | `TOOLING_SMOKE_REQUIRED` (24) | The helper’s Apex validation stage ended; complete the dashboard’s live Tooling verification and first-scan steps. |
-| OAuth fails or the dashboard remains blocked | Confirm the org-specific My Domain URL, OAuth callback/scopes, saved client credentials, and principal authentication. Do not paste secrets into the repository. Resolve the documented app/secret-destination mismatch first. |
+| OAuth fails or the dashboard remains blocked | Confirm the app name, callback/scopes, Client ID/Secret on `Security_Observatory_Self_EAIP`, org-specific endpoints, and principal authentication. Do not paste secrets into the repository. |
 | Deployment reports missing API access or metadata permissions | Use an API 67.0+ disposable org and a deploying user with metadata deployment and Apex test permissions. |

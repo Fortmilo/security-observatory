@@ -2,7 +2,7 @@
   "manifestType": "fortmilo-security-observatory-public-source-release",
   "manifestVersion": 1,
   "hashBasis": "SHA-256 of staged Git blob bytes; text line endings follow .gitattributes",
-  "preparedAtUtc": "2026-12-14T18:21:41Z",
+  "preparedAtUtc": "2026-12-14T22:01:55Z",
   "source": {
     "packageVersion": "1.1.0.NEXT",
     "sourceApiVersion": "67.0"
@@ -47,11 +47,11 @@
     },
     {
       "path": "QUICKSTART.md",
-      "sha256": "a31a1ab9ad5e02288bf37f00e912553905395b01a51fdd61bcf9b02cf04af47f"
+      "sha256": "bce1e1b7106ca18e915ca6e35f3196c04189233e231a0a7b64171f8146a0204f"
     },
     {
       "path": "README.md",
-      "sha256": "e1dc6b239bd5deb72aa5c18b3931e4545138fc274ea6b4263c586d707b51d927"
+      "sha256": "2681657c088ab9e86c9c9ae73f1d24ccca3e1000a51cc91728f5a3079c314f20"
     },
     {
       "path": "config/project-scratch-def.json",
@@ -3431,7 +3431,7 @@
     },
     {
       "path": "scripts/deploy-security-observatory-sandbox.ps1",
-      "sha256": "4304058e3cae5157d52cf51893bf36f39a1594e434f44f2da775ee2e35c19097"
+      "sha256": "bfe0b2248636acd5412480911649c1a476ff9ac720c9200f0ae1252961c41713"
     },
     {
       "path": "scripts/fixtures/ip-behaviour-matrix.json",

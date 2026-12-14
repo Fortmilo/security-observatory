@@ -6,7 +6,7 @@ This is a public source snapshot, not an AppExchange listing, production certifi
 
 ## Installation
 
-**New to Salesforce administration or command-line tools? Start with the [QUICKSTART installation guide](QUICKSTART.md).** It covers downloads, PowerShell commands, Salesforce Setup, and the first scan.
+**New to Salesforce administration or command-line tools? Start with the [QUICKSTART installation guide](QUICKSTART.md).** It covers downloads, PowerShell commands, Salesforce Setup, and the first scan. OAuth setup uses `Security_Observatory_Self_Client` and stores its client credentials on `Security_Observatory_Self_EAIP`.
 
 Source deployment requires Salesforce CLI (`sf`) and a disposable Salesforce sandbox on API 67.0 or newer. Node.js 20 or newer and npm are needed for optional local repository checks. The deploying user needs metadata deployment access and permission to run Apex tests. See the [clean-org installation guide](docs/setup/clean-org-install.md) for the supported deployment helper and release boundaries.
 

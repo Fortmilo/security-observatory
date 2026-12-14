@@ -11073,7 +11073,7 @@ describe("c-security-observatory-dashboard initial visibility", () => {
       "Scan Results and Drift",
       "Scan Results & Drift",
       "Scan Comparison",
-      "By Luca Pacini",
+      "By Example Contributor",
       "Metric tile family help",
       "Security Cockpit",
       "Security cockpit",
@@ -12906,7 +12906,9 @@ describe("c-security-observatory-dashboard initial visibility", () => {
       "This panel is project/about context only."
     );
     expect(projectInfo).not.toBeNull();
-    expect(projectInfo.shadowRoot.textContent).not.toContain("By Luca Pacini");
+    expect(projectInfo.shadowRoot.textContent).not.toContain(
+      "By Example Contributor"
+    );
     expect(projectInfo.shadowRoot.textContent).not.toContain("By");
     const projectInformationRows = Array.from(
       projectInfo.shadowRoot.querySelectorAll("dl > div")
@@ -12931,7 +12933,12 @@ describe("c-security-observatory-dashboard initial visibility", () => {
     );
     expect(repositoryLink.getAttribute("target")).toBe("_blank");
     expect(repositoryLink.getAttribute("rel")).toBe("noopener noreferrer");
-    expect(projectInformationLinks).toHaveLength(1);
+    expect(
+      Array.from(projectInformationLinks, (link) => link.getAttribute("href"))
+    ).toEqual([
+      PROJECT_INFORMATION_REPOSITORY_URL,
+      "mailto:info@fortmilo.co.uk"
+    ]);
     expect(
       element.shadowRoot.querySelector('[data-id="admin-scan-controls"]')
     ).toBeNull();
@@ -13052,7 +13059,9 @@ describe("c-security-observatory-dashboard initial visibility", () => {
     expect(projectInformationPanel).toBeNull();
     expect(projectInfo).toBeNull();
     expect(element.shadowRoot.textContent).not.toContain("Project information");
-    expect(element.shadowRoot.textContent).not.toContain("By Luca Pacini");
+    expect(element.shadowRoot.textContent).not.toContain(
+      "By Example Contributor"
+    );
     expect(element.shadowRoot.textContent).not.toContain(
       "Salesforce Security Observatory"
     );
@@ -13101,7 +13110,7 @@ describe("c-security-observatory-dashboard initial visibility", () => {
       element.shadowRoot.textContent
     );
     expect(adminSurfaceText).not.toContain("Project information");
-    expect(adminSurfaceText).not.toContain("By Luca Pacini");
+    expect(adminSurfaceText).not.toContain("By Example Contributor");
     expect(adminSurfaceText).not.toContain("Salesforce Security Observatory");
     expect(adminSurfaceText).not.toContain("Info / Docs / How to use");
     expect(adminSurfaceText).not.toContain("Show Details");
@@ -13795,7 +13804,7 @@ describe("c-security-observatory-dashboard initial visibility", () => {
       "This org appears production-like. Results are advisory and do not prove production readiness."
     );
     expect(adminWarningText).not.toContain(GENERAL_RETENTION_WARNING);
-    expect(adminWarningText).not.toContain("luca@example.test");
+    expect(adminWarningText).not.toContain("operator@example.test");
     expect(adminWarningText).not.toContain("access token");
     expect(adminWarningText).not.toContain("session ID");
     expect(adminWarningText).not.toContain("raw IP");

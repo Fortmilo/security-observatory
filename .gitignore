@@ -48,12 +48,12 @@ $RECYCLE.BIN/
 **/venv/
 .vscode/settings.json
 
-scripts/apex/debugConnectedAppDashboard.apex
+scripts/apex/debug*.apex
 
 # Temporary CLI describe snapshots and exports
 tmp_*.json
 tmp_*.csv
-tmp/security-observatory-self-callout/
-tmp/managed-2gp-beta/
+tmp/*self-callout/
+tmp/*managed-2gp-beta/
 .claude/
 .npm-cache/

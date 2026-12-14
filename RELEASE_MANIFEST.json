@@ -2,7 +2,7 @@
   "manifestType": "fortmilo-security-observatory-public-source-release",
   "manifestVersion": 1,
   "hashBasis": "SHA-256 of staged Git blob bytes; text line endings follow .gitattributes",
-  "preparedAtUtc": "2026-12-14T14:59:13Z",
+  "preparedAtUtc": "2026-12-14T17:46:38Z",
   "source": {
     "packageVersion": "1.1.0.NEXT",
     "sourceApiVersion": "67.0"
@@ -27,7 +27,7 @@
     },
     {
       "path": ".gitignore",
-      "sha256": "a604a24c4359f84fbdef0106fbdc33141b877054693cf2cadf6e9b92ba090810"
+      "sha256": "9215b0abb7a8f32f79b3b30e6be67d84c1337e2a5fcd147ac424c5741746a5a1"
     },
     {
       "path": ".prettierignore",
@@ -1479,7 +1479,7 @@
     },
     {
       "path": "force-app/main/default/lwc/securityObservatoryDashboard/__tests__/securityObservatoryDashboard.test.js",
-      "sha256": "6665eb65f5a0e85487dd0621a01e05f9a8edddb440d67a94cd33e939a2abf436"
+      "sha256": "8ca1543149d7b6a19201dc055a9e00f9293e199b0d8be2308d16c830c1d811de"
     },
     {
       "path": "force-app/main/default/lwc/securityObservatoryDashboard/__tests__/securityObservatoryDashboardRefreshFailure.test.js",
